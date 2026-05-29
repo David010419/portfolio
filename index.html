@@ -288,6 +288,22 @@
   .material-symbols-outlined {
     font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;
   }
+
+  /* ── MOBILE / TOUCH PERFORMANCE ── */
+  @media (hover: none), (pointer: coarse) {
+    body { cursor: auto !important; }
+    #cursor-dot, #cursor-ring { display: none !important; }
+    .noise-overlay { animation: none !important; opacity: 0.02 !important; }
+    .scan-line { display: none !important; }
+    .glitch::before, .glitch::after { animation: none !important; opacity: 0 !important; }
+    .grid-line-v { animation: none !important; opacity: 0.15 !important; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .noise-overlay { display: none; }
+    .marquee-track { animation-duration: 60s !important; }
+    .reveal, .reveal-left, .counter-item { opacity: 1 !important; transform: none !important; transition: none !important; }
+    .hero-title-inner { transform: none !important; animation: none !important; }
+  }
 </style>
 </head>
 <body class="antialiased">
@@ -468,6 +484,58 @@
     </div>
   </div>
 
+<!-- SERVICES SECTION -->
+<section class="px-margin-mobile md:px-margin-desktop py-16 md:py-24 border-t border-on-surface/10">
+  <div class="max-w-container-max mx-auto">
+
+    <!-- Section label -->
+    <div class="flex items-center gap-4 mb-10 reveal d1">
+      <span class="font-label-mono text-label-mono text-primary uppercase tracking-[0.15em]">02 — SERVICIOS</span>
+      <span class="flex-grow h-px bg-on-surface/10"></span>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-gutter">
+
+      <!-- Card 1 -->
+      <div class="border border-on-surface/10 p-6 hover:border-primary/50 transition-colors duration-300 reveal d1">
+        <div class="w-10 h-10 border border-primary/30 flex items-center justify-center mb-6">
+          <span class="material-symbols-outlined text-primary" style="font-size:20px;">brush</span>
+        </div>
+        <h3 class="font-label-mono text-label-mono text-on-surface uppercase tracking-[0.1em] mb-3">DISEÑO_DE_PRODUCTO</h3>
+        <p class="font-label-mono text-label-mono text-on-surface-variant leading-relaxed" style="font-size:11px;">Interfaces de alto impacto visual. Sistemas de diseño escalables, prototipos interactivos y experiencias que convierten.</p>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="border border-on-surface/10 p-6 hover:border-primary/50 transition-colors duration-300 reveal d2">
+        <div class="w-10 h-10 border border-primary/30 flex items-center justify-center mb-6">
+          <span class="material-symbols-outlined text-primary" style="font-size:20px;">code</span>
+        </div>
+        <h3 class="font-label-mono text-label-mono text-on-surface uppercase tracking-[0.1em] mb-3">DESARROLLO_FRONTEND</h3>
+        <p class="font-label-mono text-label-mono text-on-surface-variant leading-relaxed" style="font-size:11px;">Implementación pixel-perfect con atención al detalle. React, Three.js, animaciones GSAP y rendimiento óptimo en todos los dispositivos.</p>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="border border-on-surface/10 p-6 hover:border-primary/50 transition-colors duration-300 reveal d3">
+        <div class="w-10 h-10 border border-primary/30 flex items-center justify-center mb-6">
+          <span class="material-symbols-outlined text-primary" style="font-size:20px;">movie</span>
+        </div>
+        <h3 class="font-label-mono text-label-mono text-on-surface uppercase tracking-[0.1em] mb-3">MOTION_&amp;_CREATIVE</h3>
+        <p class="font-label-mono text-label-mono text-on-surface-variant leading-relaxed" style="font-size:11px;">Dirección creativa, motion design e identidad de marca que comunica antes de que se lea una sola palabra.</p>
+      </div>
+
+    </div>
+
+    <!-- Bottom CTA row -->
+    <div class="mt-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pt-8 border-t border-on-surface/10 reveal d4">
+      <p class="font-label-mono text-label-mono text-on-surface-variant" style="font-size:11px;">¿Tienes un proyecto que merece existir diferente?</p>
+      <a href="work.html" class="inline-flex items-center gap-3 font-label-mono text-label-mono text-primary uppercase hover:gap-5 transition-all duration-300 cursor-target">
+        VER TRABAJOS <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+      </a>
+    </div>
+
+  </div>
+</section>
+
 </main>
 
 <style>
@@ -499,31 +567,45 @@
   }, 60);
 
   /* ── CUSTOM CURSOR ── */
-  const dot  = document.getElementById('cursor-dot');
-  const ring = document.getElementById('cursor-ring');
-  let mx=0, my=0, rx=0, ry=0;
+  const isTouch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+  if (!isTouch) {
+    const dot  = document.getElementById('cursor-dot');
+    const ring = document.getElementById('cursor-ring');
+    let mx=0, my=0, rx=0, ry=0;
 
-  document.addEventListener('mousemove', e => {
-    mx = e.clientX; my = e.clientY;
-    dot.style.left  = mx + 'px';
-    dot.style.top   = my + 'px';
-  });
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      dot.style.left  = mx + 'px';
+      dot.style.top   = my + 'px';
+    });
 
-  // Ring follows with lag
-  (function animRing() {
-    rx += (mx - rx) * 0.12;
-    ry += (my - ry) * 0.12;
-    ring.style.left = rx + 'px';
-    ring.style.top  = ry + 'px';
-    requestAnimationFrame(animRing);
-  })();
+    // Ring follows with lag
+    (function animRing() {
+      rx += (mx - rx) * 0.12;
+      ry += (my - ry) * 0.12;
+      ring.style.left = rx + 'px';
+      ring.style.top  = ry + 'px';
+      requestAnimationFrame(animRing);
+    })();
 
-  document.querySelectorAll('.cursor-target, a, button').forEach(el => {
-    el.addEventListener('mouseenter', () => { dot.classList.add('active'); ring.classList.add('active'); });
-    el.addEventListener('mouseleave', () => { dot.classList.remove('active'); ring.classList.remove('active'); });
-  });
-  document.addEventListener('mousedown',  () => dot.classList.add('clicking'));
-  document.addEventListener('mouseup',    () => dot.classList.remove('clicking'));
+    document.querySelectorAll('.cursor-target, a, button').forEach(el => {
+      el.addEventListener('mouseenter', () => { dot.classList.add('active'); ring.classList.add('active'); });
+      el.addEventListener('mouseleave', () => { dot.classList.remove('active'); ring.classList.remove('active'); });
+    });
+    document.addEventListener('mousedown',  () => dot.classList.add('clicking'));
+    document.addEventListener('mouseup',    () => dot.classList.remove('clicking'));
+
+    /* ── MAGNETIC BUTTONS ── */
+    document.querySelectorAll('.btn-brutalist').forEach(btn => {
+      btn.addEventListener('mousemove', e => {
+        const r = btn.getBoundingClientRect();
+        const x = e.clientX - r.left - r.width/2;
+        const y = e.clientY - r.top  - r.height/2;
+        btn.style.transform = `translate(${x*0.15}px,${y*0.15}px)`;
+      });
+      btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
+    });
+  }
 
   /* ── SCROLL REVEAL ── */
   const revealObs = new IntersectionObserver(entries => {
@@ -584,16 +666,6 @@
   }
   setTimeout(typeStatus, 2200);
 
-  /* ── MAGNETIC BUTTONS ── */
-  document.querySelectorAll('.btn-brutalist').forEach(btn => {
-    btn.addEventListener('mousemove', e => {
-      const r = btn.getBoundingClientRect();
-      const x = e.clientX - r.left - r.width/2;
-      const y = e.clientY - r.top  - r.height/2;
-      btn.style.transform = `translate(${x*0.15}px,${y*0.15}px)`;
-    });
-    btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
-  });
 </script>
 </body>
 </html>

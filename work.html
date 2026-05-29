@@ -211,6 +211,22 @@
   .material-symbols-outlined {
     font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;
   }
+
+  /* ── MOBILE / TOUCH PERFORMANCE ── */
+  @media (hover: none), (pointer: coarse) {
+    body { cursor: auto !important; }
+    #cursor-dot, #cursor-ring { display: none !important; }
+    .noise-overlay { animation: none !important; opacity: 0.02 !important; }
+    .scan-line { display: none !important; }
+    .glitch::before, .glitch::after { animation: none !important; opacity: 0 !important; }
+    .grid-line-v { animation: none !important; opacity: 0.15 !important; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .noise-overlay { display: none; }
+    .marquee-track { animation-duration: 60s !important; }
+    .reveal, .reveal-left, .counter-item { opacity: 1 !important; transform: none !important; transition: none !important; }
+    .hero-title-inner { transform: none !important; animation: none !important; }
+  }
 </style>
 </head>
 <body class="antialiased min-h-screen">
@@ -303,7 +319,7 @@
   <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter max-w-container-max mx-auto" id="gallery-grid">
 
     <!-- PROJECT 01 — Large (8 cols) -->
-    <article class="md:col-span-8 project-card p-4 flex flex-col gap-4 cursor-target reveal d1" data-category="WEB_GL">
+    <article class="md:col-span-8 project-card p-4 flex flex-col gap-4 cursor-target reveal d1" data-category="WEB_GL" onclick="location.href='project.html'" style="cursor:pointer">
       <div class="card-number">01 / 04</div>
       <div class="card-img-wrap w-full aspect-[16/9] bg-surface-container relative">
         <img alt="Neon_Void" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1k1Rrp1_ZNaXXrLjweZGKi9T7DT-ehOoEzpL7BT4kfyI2mEDxooQ3Oczz5CLF25i7XVA8GgKqf83WNJjDd5byj-XhtsilPtli2FVoCYT_TZj4vWA04kFRuN_Zee7gIy5qYs7UJglfVE9QABPx9u_XX1rpGzxEArEFOTbY2alfi-F2VW1JB-VwjCCOAOMzGmwwlyI2pw31jPg-4Ui3aVLOgjdjTDZHnmHPDEQHtj9o_9XitnQoOzlmklLpVOy7JwyxHwlax_XJ1stO"/>
@@ -318,10 +334,13 @@
         <h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg uppercase tracking-tighter">Neon_Void</h2>
         <span class="font-label-mono text-label-mono border border-primary/50 px-2 py-1 text-primary">WEB_GL</span>
       </div>
+      <a class="md:hidden flex items-center gap-2 font-label-mono text-label-mono text-primary mt-1 cursor-target" href="project.html">
+        VER PROYECTO <span class="material-symbols-outlined text-[13px]">arrow_forward</span>
+      </a>
     </article>
 
     <!-- PROJECT 02 — Small (4 cols) -->
-    <article class="md:col-span-4 project-card p-4 flex flex-col gap-4 cursor-target reveal d2 md:mt-24" data-category="UI_UX">
+    <article class="md:col-span-4 project-card p-4 flex flex-col gap-4 cursor-target reveal d2 md:mt-24" data-category="UI_UX" onclick="location.href='project.html'" style="cursor:pointer">
       <div class="card-number">02 / 04</div>
       <div class="card-img-wrap w-full aspect-square bg-surface-container relative">
         <img alt="SYS_ERR" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCT87n1hrgVd4btjMSkmoZEwzD0O2Qa02tzmi3QRVC7p9VCzT8Ao55anh2rrggPEdESyGtuYPTgGGhCKW6DrDEubAuKsFO81VwyN9sTmqtGXNodpMKJJzk_huczGU0MLWzmlYy0bbzwaaWYI0BBOpwUSdj0LdCHITWl7ICVgD92DZC0PC43wpKCaMWmJ5fTaRsrS6QdrLY-8mNqNwuNuVm9YuSJpn0sUkcnhQ8cbzdXxARukmBlurd5UFqvNE2LK5gyx6-cp0t3EBlp"/>
@@ -336,10 +355,13 @@
         <h2 class="font-headline-lg-mobile text-headline-lg-mobile uppercase tracking-tighter">SYS_ERR</h2>
         <span class="font-label-mono text-label-mono border border-primary/50 px-2 py-1 text-primary">UI_UX</span>
       </div>
+      <a class="md:hidden flex items-center gap-2 font-label-mono text-label-mono text-primary mt-1 cursor-target" href="project.html">
+        VER PROYECTO <span class="material-symbols-outlined text-[13px]">arrow_forward</span>
+      </a>
     </article>
 
     <!-- PROJECT 03 — Medium (6 cols) -->
-    <article class="md:col-span-6 project-card p-4 flex flex-col gap-4 cursor-target reveal d3" data-category="DATA_VIZ">
+    <article class="md:col-span-6 project-card p-4 flex flex-col gap-4 cursor-target reveal d3" data-category="DATA_VIZ" onclick="location.href='project.html'" style="cursor:pointer">
       <div class="card-number">03 / 04</div>
       <div class="card-img-wrap w-full aspect-[4/3] bg-surface-container relative">
         <img alt="DATA_SCAPE" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrggeimx6yAreq_iwE4TNnmBpa8qSPiXD6VINkrSWIs0404xPim74fTjR_hAfwghfvZy2C8-PGwKA_zSojtc1VVBpRqoWTphf3wM-2GNJI6Ycpg4feEjboGLApdjsjYkZHtxyY1uTLXNN9gCFHV-PA4eH5ORmI3_8L19HtyiTEMprORI7p_2cbOIBTBP5aSuVsE02scCQ4NWpA1arL4lTPl9-j4f0rOOTWMajcv1RIByCle70N_ryod0FVKVOSzDpdAb7zAZ5D-x6v"/>
@@ -354,10 +376,13 @@
         <h2 class="font-headline-lg-mobile text-headline-lg-mobile uppercase tracking-tighter">DATA_SCAPE</h2>
         <span class="font-label-mono text-label-mono border border-primary/50 px-2 py-1 text-primary">DATA_VIZ</span>
       </div>
+      <a class="md:hidden flex items-center gap-2 font-label-mono text-label-mono text-primary mt-1 cursor-target" href="project.html">
+        VER PROYECTO <span class="material-symbols-outlined text-[13px]">arrow_forward</span>
+      </a>
     </article>
 
     <!-- PROJECT 04 — Medium (6 cols) -->
-    <article class="md:col-span-6 project-card p-4 flex flex-col gap-4 cursor-target reveal d4 md:-mt-16" data-category="BRAND">
+    <article class="md:col-span-6 project-card p-4 flex flex-col gap-4 cursor-target reveal d4 md:-mt-16" data-category="BRAND" onclick="location.href='project.html'" style="cursor:pointer">
       <div class="card-number">04 / 04</div>
       <div class="card-img-wrap w-full aspect-[4/3] bg-surface-container relative">
         <img alt="IRON_CORE" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtKuF5_1q8aq-UCJcTUUG_saKO013j8osSfuV0s82A5U7E1hiNHq7TagjSE17E0bx0j6lQD3mCL_WdbLoihWDtbLKz1OiSzzyQrzv1nUEJS0yQCkZXo075YbMQeH-2LrwyK5irobR6fJ2dH7PHl_J7P_nhOLbSqEC2_44Mb-ls-BJluZRaGrk1jMBaoljg9SiiIunpow53XgJ88ZyaZp_oQgOkAABO4qnTRA_DRx9NjpQqcCJIL5ELeYIjATgMzPb0g8lsGRkSqapO"/>
@@ -372,6 +397,9 @@
         <h2 class="font-headline-lg-mobile text-headline-lg-mobile uppercase tracking-tighter">IRON_CORE</h2>
         <span class="font-label-mono text-label-mono border border-primary/50 px-2 py-1 text-primary">MARCA</span>
       </div>
+      <a class="md:hidden flex items-center gap-2 font-label-mono text-label-mono text-primary mt-1 cursor-target" href="project.html">
+        VER PROYECTO <span class="material-symbols-outlined text-[13px]">arrow_forward</span>
+      </a>
     </article>
 
   </div>
@@ -418,22 +446,25 @@
 
 <script>
   /* CURSOR */
-  const dot  = document.getElementById('cursor-dot');
-  const ring = document.getElementById('cursor-ring');
-  let mx=0,my=0,rx=0,ry=0;
-  document.addEventListener('mousemove', e => {
-    mx=e.clientX; my=e.clientY;
-    dot.style.left=mx+'px'; dot.style.top=my+'px';
-  });
-  (function animRing(){
-    rx+=(mx-rx)*0.1; ry+=(my-ry)*0.1;
-    ring.style.left=rx+'px'; ring.style.top=ry+'px';
-    requestAnimationFrame(animRing);
-  })();
-  document.querySelectorAll('.cursor-target,a,button').forEach(el=>{
-    el.addEventListener('mouseenter',()=>{dot.classList.add('active');ring.classList.add('active');});
-    el.addEventListener('mouseleave',()=>{dot.classList.remove('active');ring.classList.remove('active');});
-  });
+  const isTouch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+  if (!isTouch) {
+    const dot  = document.getElementById('cursor-dot');
+    const ring = document.getElementById('cursor-ring');
+    let mx=0,my=0,rx=0,ry=0;
+    document.addEventListener('mousemove', e => {
+      mx=e.clientX; my=e.clientY;
+      dot.style.left=mx+'px'; dot.style.top=my+'px';
+    });
+    (function animRing(){
+      rx+=(mx-rx)*0.1; ry+=(my-ry)*0.1;
+      ring.style.left=rx+'px'; ring.style.top=ry+'px';
+      requestAnimationFrame(animRing);
+    })();
+    document.querySelectorAll('.cursor-target,a,button').forEach(el=>{
+      el.addEventListener('mouseenter',()=>{dot.classList.add('active');ring.classList.add('active');});
+      el.addEventListener('mouseleave',()=>{dot.classList.remove('active');ring.classList.remove('active');});
+    });
+  }
 
   /* SCROLL REVEAL */
   const obs = new IntersectionObserver(entries=>{
