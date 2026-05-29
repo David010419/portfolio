@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>[NOMBRE_PROYECTO] — Case Study / [TU_NOMBRE]</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode:"class",
+    theme:{
+      extend:{
+        colors:{
+          "on-primary-container":"#ffffff","on-primary":"#520072","surface-container-high":"#2a2a2a",
+          "background":"#131313","on-error":"#690005","on-tertiary":"#2f3131",
+          "on-error-container":"#ffdad6","error-container":"#93000a","on-surface":"#e5e2e1",
+          "inverse-primary":"#9800d0","error":"#ffb4ab","inverse-surface":"#e5e2e1",
+          "secondary-container":"#474646","on-background":"#e5e2e1","on-primary-fixed":"#320047",
+          "primary":"#ebb2ff","tertiary":"#c6c6c7","surface-bright":"#393939",
+          "secondary-fixed":"#e5e2e1","on-tertiary-container":"#ffffff","on-surface-variant":"#d4c0d7",
+          "surface":"#131313","surface-container-lowest":"#0e0e0e","surface-container-highest":"#353535",
+          "tertiary-container":"#757777","surface-tint":"#ebb2ff","surface-dim":"#131313",
+          "surface-container":"#20201f","on-tertiary-fixed-variant":"#454747","on-tertiary-fixed":"#1a1c1c",
+          "outline":"#9d8ba0","surface-container-low":"#1c1b1b","outline-variant":"#504254",
+          "on-primary-fixed-variant":"#74009f","on-secondary-fixed":"#1c1b1b",
+          "on-secondary-fixed-variant":"#474646","primary-fixed":"#f8d8ff",
+          "secondary-fixed-dim":"#c9c6c5","surface-variant":"#353535",
+          "on-secondary-container":"#b7b4b4","tertiary-fixed-dim":"#c6c6c7",
+          "inverse-on-surface":"#313030","tertiary-fixed":"#e2e2e2","secondary":"#c9c6c5",
+          "primary-container":"#bc13fe","on-secondary":"#313030","primary-fixed-dim":"#ebb2ff"
+        },
+        borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},
+        spacing:{
+          "margin-mobile":"24px","section-gap":"160px","unit":"8px",
+          "margin-desktop":"80px","gutter":"32px","container-max":"1440px"
+        },
+        fontFamily:{
+          "headline-lg-mobile":["Playfair Display"],"display-xl":["Playfair Display"],
+          "label-mono":["JetBrains Mono"],"headline-lg":["Playfair Display"],
+          "display-xl-mobile":["Playfair Display"],"body-lg":["JetBrains Mono"],"body-md":["JetBrains Mono"]
+        },
+        fontSize:{
+          "headline-lg-mobile":["40px",{"lineHeight":"44px","letterSpacing":"-0.01em","fontWeight":"700"}],
+          "display-xl":["120px",{"lineHeight":"110px","letterSpacing":"-0.04em","fontWeight":"900"}],
+          "label-mono":["12px",{"lineHeight":"16px","letterSpacing":"0.1em","fontWeight":"500"}],
+          "headline-lg":["64px",{"lineHeight":"72px","letterSpacing":"-0.02em","fontWeight":"700"}],
+          "display-xl-mobile":["64px",{"lineHeight":"60px","letterSpacing":"-0.02em","fontWeight":"900"}],
+          "body-lg":["18px",{"lineHeight":"28px","letterSpacing":"0em","fontWeight":"400"}],
+          "body-md":["16px",{"lineHeight":"24px","letterSpacing":"0em","fontWeight":"400"}]
+        }
+      }
+    }
+  }
+</script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body { background-color:#050505; color:#e5e2e1; overflow-x:hidden; cursor:none; }
+  ::selection { background:#ebb2ff; color:#131313; }
+
+  /* NOISE */
+  .noise-overlay {
+    position:fixed; inset:0; pointer-events:none; z-index:9990; opacity:0.05;
+    background-image:url('data:image/svg+xml;utf8,<svg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="4" stitchTiles="stitch"/></filter><rect width="100%25" height="100%25" filter="url(%23n)"/></svg>');
+    animation: noiseShift 0.5s steps(2) infinite;
+  }
+  @keyframes noiseShift {
+    0%{transform:translate(0,0);} 25%{transform:translate(-2px,1px);}
+    50%{transform:translate(1px,-2px);} 75%{transform:translate(2px,1px);}
+    100%{transform:translate(-1px,2px);}
+  }
+
+  /* SCAN LINE */
+  .scan-line {
+    position:fixed; left:0; top:0; width:100%; height:2px;
+    background:linear-gradient(to bottom, transparent, rgba(235,178,255,0.1), transparent);
+    pointer-events:none; z-index:9991; animation: scanAnim 9s linear infinite;
+  }
+  @keyframes scanAnim { 0%{top:-2px;} 100%{top:100vh;} }
+
+  /* CURSOR */
+  #cursor-dot {
+    position:fixed; top:0; left:0; width:8px; height:8px;
+    background:#ebb2ff; border-radius:50%; pointer-events:none; z-index:9999;
+    transform:translate(-50%,-50%);
+    transition:width 0.15s,height 0.15s,background 0.15s;
+  }
+  #cursor-ring {
+    position:fixed; top:0; left:0; width:40px; height:40px;
+    border:1px solid rgba(235,178,255,0.4); border-radius:50%;
+    pointer-events:none; z-index:9998; transform:translate(-50%,-50%);
+    transition:width 0.4s cubic-bezier(0.16,1,0.3,1), height 0.4s cubic-bezier(0.16,1,0.3,1), border-color 0.3s;
+  }
+  #cursor-dot.active  { width:5px; height:5px; }
+  #cursor-ring.active { width:56px; height:56px; border-color:#ebb2ff; }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar{width:6px;}
+  ::-webkit-scrollbar-track{background:#050505;}
+  ::-webkit-scrollbar-thumb{background:rgba(235,178,255,0.3);}
+  ::-webkit-scrollbar-thumb:hover{background:#ebb2ff;}
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity:0; transform:translateY(36px);
+    transition:opacity 0.9s cubic-bezier(0.16,1,0.3,1), transform 0.9s cubic-bezier(0.16,1,0.3,1);
+  }
+  .reveal.in { opacity:1; transform:translateY(0); }
+  .d1{transition-delay:0.05s;} .d2{transition-delay:0.15s;}
+  .d3{transition-delay:0.25s;} .d4{transition-delay:0.35s;}
+
+  /* HERO TITLE */
+  .title-wrap { overflow:hidden; }
+  .title-inner {
+    display:block; transform:translateY(110%);
+    animation:slideUp 1.2s cubic-bezier(0.16,1,0.3,1) 0.3s forwards;
+  }
+  @keyframes slideUp { to { transform:translateY(0); } }
+
+  /* PARALLAX HERO IMAGE */
+  .parallax-container { overflow:hidden; }
+  .parallax-img { will-change:transform; transition:filter 0.6s; }
+
+  /* BENTO CARD */
+  .bento-card {
+    border:1px solid rgba(255,255,255,0.08);
+    transition: border-color 0.3s, box-shadow 0.3s, transform 0.4s cubic-bezier(0.16,1,0.3,1);
+  }
+  .bento-card:hover {
+    border-color:#ebb2ff;
+    box-shadow:4px 4px 0 #ebb2ff;
+    transform:translate(-2px,-2px);
+  }
+
+  /* RESULT COUNTER */
+  .stat-value {
+    font-family:'Playfair Display',serif; font-size:64px; line-height:1;
+    letter-spacing:-0.03em; font-weight:900; color:#e5e2e1;
+  }
+  @media(min-width:768px){ .stat-value { font-size:80px; } }
+
+  /* PROGRESS BAR */
+  .progress-track {
+    height:2px; background:rgba(255,255,255,0.08);
+    overflow:hidden; margin-top:12px;
+  }
+  .progress-fill {
+    height:100%; background:#ebb2ff; width:0;
+    transition:width 1.5s cubic-bezier(0.16,1,0.3,1);
+  }
+  .progress-fill.animate { width:var(--target); }
+
+  /* GHOST BUTTON */
+  .btn-ghost {
+    border:1px solid rgba(255,255,255,0.2); position:relative; overflow:hidden;
+    transition: border-color 0s, box-shadow 0s, transform 0.3s cubic-bezier(0.23,1,0.32,1);
+  }
+  .btn-ghost::after {
+    content:''; position:absolute; inset:0; background:#ebb2ff;
+    transform:scaleY(0); transform-origin:bottom;
+    transition: transform 0.4s cubic-bezier(0.16,1,0.3,1); z-index:0;
+  }
+  .btn-ghost:hover::after { transform:scaleY(1); }
+  .btn-ghost:hover { border-color:#ebb2ff; box-shadow:4px 4px 0 #ebb2ff; }
+  .btn-ghost span { position:relative; z-index:1; }
+  .btn-ghost:hover span { color:#131313; }
+
+  /* NAV LINK */
+  .nav-link { position:relative; }
+  .nav-link::after {
+    content:''; position:absolute; bottom:-2px; left:0; width:0; height:1px;
+    background:#ebb2ff; transition:width 0.3s ease;
+  }
+  .nav-link:hover::after { width:100%; }
+
+  /* STATUS DOT */
+  .status-dot {
+    width:8px; height:8px; background:#ebb2ff; border-radius:50%;
+    animation:pulseDot 2s ease-in-out infinite; flex-shrink:0;
+  }
+  @keyframes pulseDot {
+    0%,100%{box-shadow:0 0 0 0 rgba(235,178,255,0.6);}
+    50%{box-shadow:0 0 0 8px rgba(235,178,255,0);}
+  }
+
+  /* MARQUEE */
+  .marquee-track {
+    display:flex; width:max-content;
+    animation:marqueeRun 20s linear infinite;
+  }
+  .marquee-track:hover { animation-play-state:paused; }
+  @keyframes marqueeRun { from{transform:translateX(0);} to{transform:translateX(-50%);} }
+
+  .material-symbols-outlined {
+    font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;
+  }
+
+  /* NAV BOTTOM (mobile) */
+  .mobile-nav { background:rgba(32,32,31,0.95); backdrop-filter:blur(20px); }
+</style>
+</head>
+<body class="antialiased">
+
+<!-- OVERLAYS -->
+<div class="noise-overlay"></div>
+<div class="scan-line"></div>
+
+<!-- CURSOR -->
+<div id="cursor-dot"></div>
+<div id="cursor-ring"></div>
+
+<!-- SIDE NAV (Desktop) -->
+<nav class="hidden md:flex bg-surface-container fixed left-0 top-0 h-full w-20 z-40 flex-col items-center py-8 border-r border-on-surface/10">
+  <div class="font-label-mono text-label-mono text-on-surface mb-12 opacity-20" style="writing-mode:vertical-rl;transform:rotate(180deg);">ELITE</div>
+  <div class="flex flex-col gap-8 flex-grow justify-center">
+    <a class="group relative flex items-center justify-center w-full h-12 text-primary border-l-4 border-primary bg-primary/5 cursor-target" href="work.html" title="GALERÍA">
+      <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">grid_view</span>
+      <span class="absolute left-full ml-4 font-label-mono text-label-mono bg-surface-container border border-on-surface/10 px-2 py-1 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none text-primary">GALERÍA</span>
+    </a>
+    <a class="group relative flex items-center justify-center w-full h-12 text-on-surface-variant opacity-50 hover:opacity-100 hover:bg-surface-container-high cursor-target transition-all duration-200" href="about.html" title="SOBRE_MÍ">
+      <span class="material-symbols-outlined">person</span>
+      <span class="absolute left-full ml-4 font-label-mono text-label-mono bg-surface-container border border-on-surface/10 px-2 py-1 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none text-primary">SOBRE_MÍ</span>
+    </a>
+    <a class="group relative flex items-center justify-center w-full h-12 text-on-surface-variant opacity-50 hover:opacity-100 hover:bg-surface-container-high cursor-target transition-all duration-200" href="#" title="LABS">
+      <span class="material-symbols-outlined">science</span>
+      <span class="absolute left-full ml-4 font-label-mono text-label-mono bg-surface-container border border-on-surface/10 px-2 py-1 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none text-primary">LABS</span>
+    </a>
+    <a class="group relative flex items-center justify-center w-full h-12 text-on-surface-variant opacity-50 hover:opacity-100 hover:bg-surface-container-high cursor-target transition-all duration-200" href="about.html" title="CONTACTO">
+      <span class="material-symbols-outlined">alternate_email</span>
+      <span class="absolute left-full ml-4 font-label-mono text-label-mono bg-surface-container border border-on-surface/10 px-2 py-1 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none text-primary">CONTACTO</span>
+    </a>
+  </div>
+  <div class="mt-auto flex flex-col items-center gap-4">
+    <div class="w-8 h-8 border border-on-surface/20 rounded-full overflow-hidden">
+      <img alt="Portrait" class="w-full h-full object-cover grayscale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZ3p4ZVK-gHgYRgouNEwxbqcZxnHHNollyqse5uOyn2yqWCz70GEww5yoA-u0x7Sl-V2VMtfRpm-E5OtCOdXRexbUPMKtHA7B-0CsJWJV6WlvxBxw6sBPbiBcNbKV_3HwJe_bwuJBi74B_mD9y40GSIACU3uf_AUzxUSaEwvJ6owis_CD_q2WoqQFS3CoBTGbta9wSOwbBOPNgQ0nLJT0tW6z1dO46GHMyfuiwcR6OWbVQtzSV4AtPjV6bpGCq-AjKaFiyfCAcpMtG"/>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE BOTTOM NAV -->
+<nav class="md:hidden mobile-nav fixed bottom-0 w-full z-50 flex justify-around items-center py-4 border-t border-on-surface/10">
+  <a class="flex flex-col items-center text-primary cursor-target" href="#">
+    <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">grid_view</span>
+    <span class="font-label-mono text-label-mono mt-1" style="font-size:9px;">GALERÍA</span>
+  </a>
+  <a class="flex flex-col items-center text-on-surface-variant opacity-50 cursor-target" href="#">
+    <span class="material-symbols-outlined">person</span>
+    <span class="font-label-mono text-label-mono mt-1" style="font-size:9px;">ABOUT</span>
+  </a>
+  <a class="flex flex-col items-center text-on-surface-variant opacity-50 cursor-target" href="#">
+    <span class="material-symbols-outlined">science</span>
+    <span class="font-label-mono text-label-mono mt-1" style="font-size:9px;">LABS</span>
+  </a>
+  <a class="flex flex-col items-center text-on-surface-variant opacity-50 cursor-target" href="#">
+    <span class="material-symbols-outlined">alternate_email</span>
+    <span class="font-label-mono text-label-mono mt-1" style="font-size:9px;">CONNECT</span>
+  </a>
+</nav>
+
+<!-- MAIN -->
+<main class="md:ml-20 pt-10 md:pt-margin-desktop pb-24 md:pb-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+
+  <!-- HERO SECTION -->
+  <section class="mb-16 md:mb-section-gap">
+
+    <!-- Tag + Title -->
+    <div class="mb-8">
+      <div class="flex items-center gap-3 mb-6 reveal d1">
+        <span class="status-dot"></span>
+        <span class="inline-block px-3 py-1 border border-primary/40 font-label-mono text-label-mono text-primary">CASO_ESTUDIO_01</span>
+        <span class="font-label-mono text-label-mono text-on-surface-variant opacity-50">/ [NOMBRE_PROYECTO]</span>
+      </div>
+      <div class="title-wrap">
+        <h1 class="title-inner font-headline-lg-mobile md:font-display-xl text-headline-lg-mobile md:text-display-xl text-on-surface mb-6 uppercase">
+          [NOMBRE_<br/>PROYECTO]
+        </h1>
+      </div>
+      <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl reveal d2">
+        [Descripción breve del proyecto. Objetivo, reto y enfoque creativo en 2-3 frases.]
+      </p>
+    </div>
+
+    <!-- Meta Row -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12 reveal d3 border-b border-on-surface/10 pb-8">
+      <div>
+        <div class="font-label-mono text-label-mono text-primary mb-1">ROL</div>
+        <div class="font-body-md text-body-md text-on-surface">[Tu rol en el proyecto]</div>
+      </div>
+      <div>
+        <div class="font-label-mono text-label-mono text-primary mb-1">AÑO</div>
+        <div class="font-body-md text-body-md text-on-surface">[Año]</div>
+      </div>
+      <div>
+        <div class="font-label-mono text-label-mono text-primary mb-1">TECNOLOGÍA</div>
+        <div class="font-body-md text-body-md text-on-surface">[Stack tecnológico]</div>
+      </div>
+      <div>
+        <div class="font-label-mono text-label-mono text-primary mb-1">ESTADO</div>
+        <div class="font-body-md text-body-md text-on-surface flex items-center gap-2">
+          <span class="status-dot" style="width:6px;height:6px;"></span> LIVE
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero Image with Parallax -->
+    <div class="parallax-container w-full h-[400px] md:h-[680px] border border-on-surface/10 relative reveal">
+      <img id="parallax-img" class="parallax-img w-full h-[120%] object-cover grayscale opacity-70" style="margin-top:-10%;"
+           alt="Project Hero"
+           src="https://lh3.googleusercontent.com/aida-public/AB6AXuBG0xN45D6-Ovx19iVQtrb_RCXpZt_toZsmrqeQAX6hrFGr1HaIHxEEp30jS8ry6_Lnhh2vCMHBHdGRzwOcKXa1dfiJmRiTQPoiL8qP-CDQm91V0DK60jBVbliWtoHQ8W8Th6hBloBCFXpm6ZOvKRDGn3dESg0dSiEgqT_GKPup-kMTpYO3xiLP7QJYhTM33RvaT2J99YvSMbkduC1z5E7qv4dnPN4HKVPed2_6IkwdK1BYCWjd6r-VsEsC2VR88yZJfaHVGrLP-m75"/>
+
+      <!-- Overlay on hover -->
+      <div class="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent opacity-0 hover:opacity-100 transition-opacity duration-500 flex items-end p-8">
+        <span class="font-label-mono text-label-mono text-primary">HOVER_REVEAL → ACTIVE</span>
+      </div>
+
+      <!-- Corner tags -->
+      <div class="absolute top-4 left-4 font-label-mono text-label-mono text-on-surface-variant border border-on-surface/20 bg-background/80 backdrop-blur-sm px-3 py-1">
+        IMG_NEURAL_01
+      </div>
+      <div class="absolute bottom-4 right-4 font-label-mono text-label-mono text-primary border border-primary/40 bg-background/80 backdrop-blur-sm px-3 py-1">
+        SYS.V.2.0.4
+      </div>
+    </div>
+  </section>
+
+  <!-- BENTO LAYOUT -->
+  <section class="grid grid-cols-1 md:grid-cols-12 gap-gutter mb-16 md:mb-section-gap">
+
+    <!-- CHALLENGE (4 cols) -->
+    <div class="md:col-span-4 p-8 bg-surface-container bento-card reveal d1 cursor-target group">
+      <div class="flex items-center gap-3 mb-6">
+        <span class="material-symbols-outlined text-primary" style="font-size:28px;">crisis_alert</span>
+        <h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface uppercase">RETO</h2>
+      </div>
+      <p class="font-body-md text-body-md text-on-surface-variant mb-8">
+        Describe aquí el problema o reto que tenía tu cliente.  [¿Qué no estaba funcionando? ¿Qué necesitaban los usuarios?]
+      </p>
+      <div class="flex flex-wrap gap-2">
+        <span class="px-2 py-1 border border-on-surface/20 font-label-mono text-label-mono text-on-surface-variant">FATIGA_USUARIO</span>
+        <span class="px-2 py-1 border border-on-surface/20 font-label-mono text-label-mono text-on-surface-variant">DENSIDAD_DATOS</span>
+        <span class="px-2 py-1 border border-on-surface/20 font-label-mono text-label-mono text-on-surface-variant">RUIDO_VISUAL</span>
+      </div>
+
+      <!-- Progress bar: problem severity -->
+      <div class="mt-8">
+        <div class="flex justify-between font-label-mono text-label-mono text-on-surface-variant mb-1">
+          <span>GRAVEDAD DEL PROBLEMA</span><span>87%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" style="--target:87%;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SOLUTION (8 cols) -->
+    <div class="md:col-span-8 p-8 bg-surface-container bento-card reveal d2 cursor-target group">
+      <div class="flex items-center gap-3 mb-6">
+        <span class="material-symbols-outlined text-primary" style="font-size:28px;">architecture</span>
+        <h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface uppercase">SOLUCIÓN</h2>
+      </div>
+      <p class="font-body-md text-body-md text-on-surface-variant mb-6 columns-1 md:columns-2 gap-8">
+        [Explica tu solución. ¿Qué enfoque tomaste? ¿Qué metodologías aplicaste?] <span class="text-primary font-bold">[decisión clave]</span> [Describe el proceso creativo y técnico con más detalle.]
+        <br/><br/>
+        [Continúa explicando la solución: decisiones de diseño, arquitectura técnica, componentes desarrollados...]
+      </p>
+
+      <!-- Process steps -->
+      <div class="grid grid-cols-3 gap-4 mb-6">
+        <div class="border border-on-surface/10 p-3 group/step hover:border-primary transition-colors duration-200 cursor-target">
+          <div class="font-label-mono text-label-mono text-primary mb-1">01</div>
+          <div class="font-body-md text-body-md text-on-surface-variant" style="font-size:13px;">AUDITORÍA Y ANÁLISIS</div>
+        </div>
+        <div class="border border-on-surface/10 p-3 group/step hover:border-primary transition-colors duration-200 cursor-target">
+          <div class="font-label-mono text-label-mono text-primary mb-1">02</div>
+          <div class="font-body-md text-body-md text-on-surface-variant" style="font-size:13px;">CONSTRUCCIÓN DEL SISTEMA</div>
+        </div>
+        <div class="border border-on-surface/10 p-3 group/step hover:border-primary transition-colors duration-200 cursor-target">
+          <div class="font-label-mono text-label-mono text-primary mb-1">03</div>
+          <div class="font-body-md text-body-md text-on-surface-variant" style="font-size:13px;">LANZAMIENTO ITERATIVO</div>
+        </div>
+      </div>
+
+      <div class="h-44 border border-on-surface/10 relative overflow-hidden">
+        <img alt="Solution Concept" class="w-full h-full object-cover grayscale mix-blend-luminosity hover:grayscale-0 transition-all duration-500"
+             src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpveuuJWdOrC8Xev3vwVMKEpL7FO8ClEmhcaijfJj168kgYqVCYir9dq7zf-0UTEpL7ATMO3BVVKoUAZzAMgYYqr80M3-F2loAEqIVICW9sr9Azcj8D_RH_fWj9TOd-ZPXpBXgk7dOlBrqUhheU3eyjVlXM1jpSp3bfYDNTMeAIh8otQcgjlxmJqlBnpDD0304Xc"/>
+        <div class="absolute bottom-2 right-2 font-label-mono text-label-mono text-primary" style="font-size:10px;">CONCEPT_RENDER_02</div>
+      </div>
+    </div>
+
+    <!-- RESULTS (12 cols) -->
+    <div class="md:col-span-12 p-8 bg-surface-container bento-card reveal d3 cursor-target">
+      <div class="flex items-center justify-between mb-8">
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-primary" style="font-size:28px;">analytics</span>
+          <h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface uppercase">RESULTADOS</h2>
+        </div>
+        <span class="font-label-mono text-label-mono text-on-surface-variant border border-on-surface/20 px-3 py-1">POST_LANZAMIENTO_6M</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="border-l-2 border-primary pl-6">
+          <div class="stat-value" data-count="340" data-suffix="%">0%</div>
+          <div class="font-label-mono text-label-mono text-on-surface-variant mt-2">AUMENTO_ENGAGEMENT</div>
+          <div class="progress-track mt-4">
+            <div class="progress-fill" style="--target:92%;"></div>
+          </div>
+        </div>
+        <div class="border-l-2 border-primary pl-6">
+          <div class="stat-value" data-count="45" data-prefix="-" data-suffix="s">0s</div>
+          <div class="font-label-mono text-label-mono text-on-surface-variant mt-2">REDUCCIÓN_TIEMPO</div>
+          <div class="progress-track mt-4">
+            <div class="progress-fill" style="--target:68%;"></div>
+          </div>
+        </div>
+        <div class="border-l-2 border-primary pl-6">
+          <div class="stat-value text-primary">AWWW</div>
+          <div class="font-label-mono text-label-mono text-on-surface-variant mt-2">PROYECTO_DEL_MES</div>
+          <div class="progress-track mt-4">
+            <div class="progress-fill" style="--target:100%;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- MARQUEE STRIP -->
+  <div class="border-t border-b border-on-surface/10 py-3 mb-16 md:mb-section-gap overflow-hidden bg-surface-container-lowest">
+    <div class="marquee-track font-label-mono text-label-mono text-on-surface-variant uppercase">
+      <span class="px-6">WEBGL</span><span class="text-primary px-2">✦</span>
+      <span class="px-6">DISEÑO_DIGITAL</span><span class="text-primary px-2">✦</span>
+      <span class="px-6">ARTE_GENERATIVO</span><span class="text-primary px-2">✦</span>
+      <span class="px-6">DISEÑO_INTERACTIVO</span><span class="text-primary px-2">✦</span>
+      <span class="px-6">COMPUTACIÓN_ESPACIAL</span><span class="text-primary px-2">✦</span>
+      <span class="px-6">WEBGL</span><span class="text-primary px-2">✦</span>
+      <span class="px-6">DISEÑO_DIGITAL</span><span class="text-primary px-2">✦</span>
+      <span class="px-6">ARTE_GENERATIVO</span><span class="text-primary px-2">✦</span>
+      <span class="px-6">DISEÑO_INTERACTIVO</span><span class="text-primary px-2">✦</span>
+      <span class="px-6">COMPUTACIÓN_ESPACIAL</span><span class="text-primary px-2">✦</span>
+    </div>
+  </div>
+
+  <!-- PROJECT NAVIGATION -->
+  <section class="flex justify-between items-center border-t border-on-surface/20 pt-8">
+    <a class="group flex items-center gap-3 font-label-mono text-label-mono text-on-surface-variant hover:text-primary transition-colors duration-200 cursor-target" href="#">
+      <span class="material-symbols-outlined transition-transform duration-200 group-hover:-translate-x-2">arrow_back</span>
+      <span>PROYECTO_ANTERIOR<br/><span class="text-on-surface font-bold" style="font-size:16px;">[Proyecto anterior]</span></span>
+    </a>
+    <a class="group flex items-center gap-3 font-label-mono text-label-mono text-on-surface-variant hover:text-primary transition-colors duration-200 cursor-target text-right" href="#">
+      <span>PROYECTO_SIGUIENTE<br/><span class="text-on-surface font-bold" style="font-size:16px;">[Proyecto siguiente]</span></span>
+      <span class="material-symbols-outlined transition-transform duration-200 group-hover:translate-x-2">arrow_forward</span>
+    </a>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="md:ml-20 w-full pt-16 md:pt-section-gap pb-32 md:pb-section-gap px-margin-mobile md:px-margin-desktop flex flex-col md:flex-row justify-between items-end bg-background border-t border-on-surface/20">
+  <div class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-8 md:mb-0 reveal uppercase tracking-tighter">
+    ©2026_SYSTEM<br/>ERROR_CORE
+  </div>
+  <div class="flex flex-wrap gap-6 reveal d2">
+    <a class="nav-link font-label-mono text-label-mono uppercase text-on-surface-variant hover:text-primary transition-colors duration-200 cursor-target" href="#">LINKEDIN</a>
+    <a class="nav-link font-label-mono text-label-mono uppercase text-on-surface-variant hover:text-primary transition-colors duration-200 cursor-target" href="#">GITHUB</a>
+    <a class="nav-link font-label-mono text-label-mono uppercase text-on-surface-variant hover:text-primary transition-colors duration-200 cursor-target" href="#">LEER_CV</a>
+    <a class="nav-link font-label-mono text-label-mono uppercase text-on-surface-variant hover:text-primary transition-colors duration-200 cursor-target" href="#">INSTAGRAM</a>
+  </div>
+</footer>
+
+<script>
+  /* CURSOR */
+  const dot  = document.getElementById('cursor-dot');
+  const ring = document.getElementById('cursor-ring');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove', e => {
+    mx=e.clientX; my=e.clientY;
+    dot.style.left=mx+'px'; dot.style.top=my+'px';
+  });
+  (function animRing(){
+    rx+=(mx-rx)*0.1; ry+=(my-ry)*0.1;
+    ring.style.left=rx+'px'; ring.style.top=ry+'px';
+    requestAnimationFrame(animRing);
+  })();
+  document.querySelectorAll('.cursor-target,a,button').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{dot.classList.add('active');ring.classList.add('active');});
+    el.addEventListener('mouseleave',()=>{dot.classList.remove('active');ring.classList.remove('active');});
+  });
+
+  /* SCROLL REVEAL */
+  const obs = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('in'); });
+  },{threshold:0.1});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+  /* PROGRESS BARS */
+  const progObs = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.querySelectorAll('.progress-fill').forEach(bar=>{
+          setTimeout(()=> bar.classList.add('animate'), 300);
+        });
+        progObs.unobserve(e.target);
+      }
+    });
+  },{threshold:0.3});
+  document.querySelectorAll('.bento-card').forEach(c=>progObs.observe(c));
+
+  /* COUNTER ANIMATION */
+  const counterObs = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(!e.isIntersecting) return;
+      const el   = e.target;
+      const end  = +el.dataset.count;
+      const suf  = el.dataset.suffix||'';
+      const pre  = el.dataset.prefix||'';
+      let cur=0; const step=end/80;
+      const timer=setInterval(()=>{
+        cur=Math.min(cur+step,end);
+        el.textContent = pre+Math.round(cur)+suf;
+        if(cur>=end) clearInterval(timer);
+      },16);
+      counterObs.unobserve(el);
+    });
+  },{threshold:0.5});
+  document.querySelectorAll('[data-count]').forEach(el=>counterObs.observe(el));
+
+  /* PARALLAX */
+  const heroImg = document.getElementById('parallax-img');
+  document.addEventListener('scroll',()=>{
+    if(!heroImg) return;
+    const rect = heroImg.parentElement.getBoundingClientRect();
+    if(rect.bottom < 0 || rect.top > window.innerHeight) return;
+    const ratio = rect.top / window.innerHeight;
+    heroImg.style.transform = `translateY(${ratio * 40}px)`;
+  });
+</script>
+</body>
+</html>

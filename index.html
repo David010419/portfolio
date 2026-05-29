@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>[TU_NOMBRE] / PORTFOLIO</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "on-primary-container": "#ffffff","on-primary": "#520072","surface-container-high": "#2a2a2a",
+          "background": "#131313","on-error": "#690005","on-tertiary": "#2f3131",
+          "on-error-container": "#ffdad6","error-container": "#93000a","on-surface": "#e5e2e1",
+          "inverse-primary": "#9800d0","error": "#ffb4ab","inverse-surface": "#e5e2e1",
+          "secondary-container": "#474646","on-background": "#e5e2e1","on-primary-fixed": "#320047",
+          "primary": "#ebb2ff","tertiary": "#c6c6c7","surface-bright": "#393939",
+          "secondary-fixed": "#e5e2e1","on-tertiary-container": "#ffffff","on-surface-variant": "#d4c0d7",
+          "surface": "#131313","surface-container-lowest": "#0e0e0e","surface-container-highest": "#353535",
+          "tertiary-container": "#757777","surface-tint": "#ebb2ff","surface-dim": "#131313",
+          "surface-container": "#20201f","on-tertiary-fixed-variant": "#454747","on-tertiary-fixed": "#1a1c1c",
+          "outline": "#9d8ba0","surface-container-low": "#1c1b1b","outline-variant": "#504254",
+          "on-primary-fixed-variant": "#74009f","on-secondary-fixed": "#1c1b1b",
+          "on-secondary-fixed-variant": "#474646","primary-fixed": "#f8d8ff",
+          "secondary-fixed-dim": "#c9c6c5","surface-variant": "#353535",
+          "on-secondary-container": "#b7b4b4","tertiary-fixed-dim": "#c6c6c7",
+          "inverse-on-surface": "#313030","tertiary-fixed": "#e2e2e2","secondary": "#c9c6c5",
+          "primary-container": "#bc13fe","on-secondary": "#313030","primary-fixed-dim": "#ebb2ff"
+        },
+        borderRadius: { "DEFAULT": "0.25rem","lg": "0.5rem","xl": "0.75rem","full": "9999px" },
+        spacing: {
+          "margin-mobile": "24px","section-gap": "160px","unit": "8px",
+          "margin-desktop": "80px","gutter": "32px","container-max": "1440px"
+        },
+        fontFamily: {
+          "headline-lg-mobile": ["Playfair Display"],"display-xl": ["Playfair Display"],
+          "label-mono": ["JetBrains Mono"],"headline-lg": ["Playfair Display"],
+          "display-xl-mobile": ["Playfair Display"],"body-lg": ["JetBrains Mono"],"body-md": ["JetBrains Mono"]
+        },
+        fontSize: {
+          "headline-lg-mobile": ["40px",{"lineHeight":"44px","letterSpacing":"-0.01em","fontWeight":"700"}],
+          "display-xl": ["120px",{"lineHeight":"110px","letterSpacing":"-0.04em","fontWeight":"900"}],
+          "label-mono": ["12px",{"lineHeight":"16px","letterSpacing":"0.1em","fontWeight":"500"}],
+          "headline-lg": ["64px",{"lineHeight":"72px","letterSpacing":"-0.02em","fontWeight":"700"}],
+          "display-xl-mobile": ["64px",{"lineHeight":"60px","letterSpacing":"-0.02em","fontWeight":"900"}],
+          "body-lg": ["18px",{"lineHeight":"28px","letterSpacing":"0em","fontWeight":"400"}],
+          "body-md": ["16px",{"lineHeight":"24px","letterSpacing":"0em","fontWeight":"400"}]
+        }
+      }
+    }
+  }
+</script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+
+  body {
+    background-color: #131313;
+    color: #e5e2e1;
+    cursor: none;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  .noise-overlay {
+    position: fixed; inset: 0; pointer-events: none; z-index: 9990;
+    opacity: 0.04;
+    background-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" stitchTiles="stitch"/></filter><rect width="100%25" height="100%25" filter="url(%23n)"/></svg>');
+    animation: noiseShift 0.5s steps(2) infinite;
+  }
+  @keyframes noiseShift {
+    0%   { transform: translate(0,0); }
+    25%  { transform: translate(-2px, 1px); }
+    50%  { transform: translate(1px,-2px); }
+    75%  { transform: translate(2px, 1px); }
+    100% { transform: translate(-1px,2px); }
+  }
+
+  /* ── SCAN LINE ── */
+  .scan-line {
+    position: fixed; left:0; top:0; width:100%; height:3px;
+    background: linear-gradient(to bottom, transparent, rgba(235,178,255,0.15), transparent);
+    pointer-events: none; z-index: 9991;
+    animation: scanAnim 6s linear infinite;
+  }
+  @keyframes scanAnim {
+    0%   { top: -3px; }
+    100% { top: 100vh; }
+  }
+
+  /* ── CUSTOM CURSOR ── */
+  #cursor-dot {
+    position: fixed; top:0; left:0; width:8px; height:8px;
+    background: #ebb2ff; border-radius: 50%;
+    pointer-events: none; z-index: 9999;
+    transform: translate(-50%,-50%);
+    transition: transform 0.1s, width 0.15s, height 0.15s, background 0.15s, border 0.15s, opacity 0.15s;
+  }
+  #cursor-ring {
+    position: fixed; top:0; left:0; width:40px; height:40px;
+    border: 1px solid rgba(235,178,255,0.5); border-radius: 50%;
+    pointer-events: none; z-index: 9998;
+    transform: translate(-50%,-50%);
+    transition: width 0.4s cubic-bezier(0.16,1,0.3,1), height 0.4s cubic-bezier(0.16,1,0.3,1),
+                border-color 0.3s, opacity 0.3s;
+  }
+  #cursor-dot.active   { width:6px; height:6px; background:#ebb2ff; }
+  #cursor-ring.active  { width:60px; height:60px; border-color:#ebb2ff; }
+  #cursor-dot.clicking { transform: translate(-50%,-50%) scale(0.7); }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width:6px; }
+  ::-webkit-scrollbar-track { background:#131313; }
+  ::-webkit-scrollbar-thumb { background: rgba(235,178,255,0.3); }
+  ::-webkit-scrollbar-thumb:hover { background:#ebb2ff; }
+
+  /* ── PAGE LOAD ── */
+  #page-loader {
+    position:fixed; inset:0; background:#050505; z-index:99999;
+    display:flex; align-items:center; justify-content:center;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+  }
+  #page-loader.done { opacity:0; visibility:hidden; }
+  .loader-text {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; letter-spacing: 0.2em; color:#ebb2ff;
+    animation: loaderBlink 0.4s steps(1) infinite;
+  }
+  @keyframes loaderBlink { 50% { opacity:0; } }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.9s cubic-bezier(0.16,1,0.3,1), transform 0.9s cubic-bezier(0.16,1,0.3,1);
+  }
+  .reveal.in { opacity:1; transform:translateY(0); }
+  .reveal-left {
+    opacity:0; transform:translateX(-32px);
+    transition: opacity 0.9s cubic-bezier(0.16,1,0.3,1), transform 0.9s cubic-bezier(0.16,1,0.3,1);
+  }
+  .reveal-left.in { opacity:1; transform:translateX(0); }
+  .d100 { transition-delay: 0.1s; }
+  .d200 { transition-delay: 0.2s; }
+  .d300 { transition-delay: 0.3s; }
+  .d400 { transition-delay: 0.4s; }
+  .d500 { transition-delay: 0.5s; }
+
+  /* ── HERO TITLE ANIMATION ── */
+  .hero-title-wrap {
+    overflow: hidden;
+  }
+  .hero-title-inner {
+    display: block;
+    transform: translateY(110%);
+    animation: slideUp 1.2s cubic-bezier(0.16,1,0.3,1) forwards;
+  }
+  .hero-title-inner.d400 { animation-delay:0.4s; }
+  @keyframes slideUp {
+    to { transform: translateY(0); }
+  }
+
+  /* ── GLITCH EFFECT ── */
+  .glitch {
+    position: relative;
+    display: inline-block;
+  }
+  .glitch::before, .glitch::after {
+    content: attr(data-text);
+    position: absolute; top:0; left:0;
+    width:100%; height:100%;
+    pointer-events: none;
+  }
+  .glitch::before {
+    color: #bc13fe;
+    animation: glitch-a 7s infinite;
+    clip-path: polygon(0 0,100% 0,100% 40%,0 40%);
+  }
+  .glitch::after {
+    color: #ebb2ff;
+    animation: glitch-b 7s infinite;
+    clip-path: polygon(0 60%,100% 60%,100% 100%,0 100%);
+  }
+  @keyframes glitch-a {
+    0%,89%,100% { opacity:0; transform:translate(0); }
+    90%  { opacity:1; transform:translate(-4px,2px); }
+    92%  { opacity:1; transform:translate(3px,-1px); }
+    94%  { opacity:0; }
+  }
+  @keyframes glitch-b {
+    0%,92%,100% { opacity:0; transform:translate(0); }
+    93%  { opacity:1; transform:translate(4px,-2px); }
+    95%  { opacity:1; transform:translate(-3px,1px); }
+    97%  { opacity:0; }
+  }
+
+  /* ── PULSING STATUS DOT ── */
+  .status-dot {
+    width:8px; height:8px; background:#ebb2ff; border-radius:50%;
+    animation: pulse-dot 2s ease-in-out infinite;
+  }
+  @keyframes pulse-dot {
+    0%,100% { box-shadow: 0 0 0 0 rgba(235,178,255,0.6); }
+    50%      { box-shadow: 0 0 0 8px rgba(235,178,255,0); }
+  }
+
+  /* ── ANIMATED GRID LINES ── */
+  .grid-lines-bg {
+    position:absolute; inset:0; pointer-events:none; overflow:hidden;
+  }
+  .grid-line-v {
+    position:absolute; top:0; width:1px; height:100%;
+    background: linear-gradient(to bottom, transparent 0%, rgba(235,178,255,0.08) 30%, rgba(235,178,255,0.08) 70%, transparent 100%);
+    animation: gridFade 4s ease-in-out infinite;
+  }
+  .grid-line-v:nth-child(2) { animation-delay:1s; }
+  .grid-line-v:nth-child(3) { animation-delay:2s; }
+  .grid-line-v:nth-child(4) { animation-delay:3s; }
+  @keyframes gridFade {
+    0%,100% { opacity:0.3; }
+    50%      { opacity:1; }
+  }
+
+  /* ── BTN BRUTALIST ── */
+  .btn-brutalist {
+    border: 1px solid rgba(229,226,225,0.25);
+    transition: background 0s, color 0s, border-color 0s, box-shadow 0s, transform 0.3s cubic-bezier(0.23,1,0.32,1);
+    position: relative; overflow: hidden;
+  }
+  .btn-brutalist::after {
+    content:''; position:absolute; inset:0;
+    background:#ebb2ff; transform:scaleY(0); transform-origin:bottom;
+    transition: transform 0.4s cubic-bezier(0.16,1,0.3,1);
+    z-index:0;
+  }
+  .btn-brutalist:hover::after { transform:scaleY(1); }
+  .btn-brutalist:hover { border-color:#ebb2ff; box-shadow: 4px 4px 0 #ebb2ff; }
+  .btn-brutalist span { position:relative; z-index:1; }
+  .btn-brutalist:hover span { color:#131313; }
+
+  /* ── MARQUEE ── */
+  .marquee-track {
+    display:flex; width:max-content; animation: marqueeRun 20s linear infinite;
+  }
+  @keyframes marqueeRun {
+    from { transform:translateX(0); }
+    to   { transform:translateX(-50%); }
+  }
+  .marquee-track:hover { animation-play-state:paused; }
+
+  /* ── SCROLL INDICATOR ── */
+  .scroll-indicator-line {
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+  @keyframes scrollLine {
+    0%   { transform:scaleY(1); transform-origin:top; }
+    50%  { transform:scaleY(0); transform-origin:top; }
+    50.01% { transform:scaleY(0); transform-origin:bottom; }
+    100% { transform:scaleY(1); transform-origin:bottom; }
+  }
+
+  /* ── COUNTER ── */
+  .counter-item {
+    opacity:0; transform:translateY(20px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .counter-item.in { opacity:1; transform:translateY(0); }
+
+  /* ── SELECTION ── */
+  ::selection { background:#ebb2ff; color:#131313; }
+
+  /* ── NAV HOVER UNDERLINE ── */
+  .nav-link {
+    position:relative;
+  }
+  .nav-link::after {
+    content:''; position:absolute; bottom:-2px; left:0; width:0; height:1px;
+    background:#ebb2ff; transition: width 0.3s ease;
+  }
+  .nav-link:hover::after { width:100%; }
+
+  /* material icon size helper */
+  .material-symbols-outlined {
+    font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;
+  }
+</style>
+</head>
+<body class="antialiased">
+
+<!-- PAGE LOADER -->
+<div id="page-loader">
+  <div>
+    <div class="loader-text" id="loader-text">INITIALIZING_SYS...</div>
+    <div style="margin-top:16px; width:200px; height:1px; background:rgba(235,178,255,0.1); position:relative; overflow:hidden;">
+      <div id="loader-bar" style="position:absolute;top:0;left:0;height:100%;width:0;background:#ebb2ff;transition:width 0.05s linear;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- OVERLAYS -->
+<div class="noise-overlay"></div>
+<div class="scan-line"></div>
+
+<!-- CUSTOM CURSOR -->
+<div id="cursor-dot"></div>
+<div id="cursor-ring"></div>
+
+<!-- TOP NAV (Mobile only) -->
+<nav class="md:hidden fixed top-0 w-full z-50 flex justify-between items-center px-margin-mobile py-unit bg-background/40 backdrop-blur-xl border-b border-on-surface/10"
+     style="animation: fadeDown 0.8s 1.5s both;">
+  <div class="font-body-lg font-bold tracking-tighter text-on-surface uppercase text-[18px] cursor-target">
+    [TU_NOMBRE]
+  </div>
+  <div class="hidden md:flex items-center gap-8">
+    <a class="nav-link text-primary font-bold font-label-mono text-label-mono cursor-target" href="work.html">TRABAJOS</a>
+    <a class="nav-link text-on-surface-variant font-label-mono text-label-mono hover:text-on-surface cursor-target" href="#">ARCHIVO</a>
+    <a class="nav-link text-on-surface-variant font-label-mono text-label-mono hover:text-on-surface cursor-target" href="#">MANIFIESTO</a>
+    <a class="nav-link text-on-surface-variant font-label-mono text-label-mono hover:text-on-surface cursor-target" href="about.html">CONTACTO</a>
+  </div>
+  <button class="hidden md:inline-flex items-center justify-center px-6 py-3 font-label-mono text-label-mono uppercase text-on-surface btn-brutalist cursor-target">
+    <span>INICIAR_PROYECTO</span>
+  </button>
+  <button class="md:hidden text-on-surface cursor-target">
+    <span class="material-symbols-outlined">menu</span>
+  </button>
+</nav>
+
+<!-- SIDE NAV (Desktop) -->
+<nav class="hidden md:flex bg-surface-container fixed left-0 top-0 h-full w-20 z-40 flex-col items-center py-8 border-r border-on-surface/10">
+  <div class="font-label-mono text-label-mono text-on-surface mb-12 opacity-20" style="writing-mode:vertical-rl;transform:rotate(180deg);">ELITE</div>
+  <div class="flex flex-col gap-8 flex-grow justify-center">
+    <a class="group relative flex items-center justify-center w-full h-12 text-on-surface-variant opacity-50 hover:opacity-100 hover:bg-surface-container-high cursor-target transition-all duration-200" href="work.html" title="GALERÍA">
+      <span class="material-symbols-outlined">grid_view</span>
+      <span class="absolute left-full ml-4 font-label-mono text-label-mono bg-surface-container border border-on-surface/10 px-2 py-1 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none text-primary">GALERÍA</span>
+    </a>
+    <a class="group relative flex items-center justify-center w-full h-12 text-on-surface-variant opacity-50 hover:opacity-100 hover:bg-surface-container-high cursor-target transition-all duration-200" href="about.html" title="SOBRE_MÍ">
+      <span class="material-symbols-outlined">person</span>
+      <span class="absolute left-full ml-4 font-label-mono text-label-mono bg-surface-container border border-on-surface/10 px-2 py-1 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none text-primary">SOBRE_MÍ</span>
+    </a>
+    <a class="group relative flex items-center justify-center w-full h-12 text-on-surface-variant opacity-50 hover:opacity-100 hover:bg-surface-container-high cursor-target transition-all duration-200" href="#" title="LABS">
+      <span class="material-symbols-outlined">science</span>
+      <span class="absolute left-full ml-4 font-label-mono text-label-mono bg-surface-container border border-on-surface/10 px-2 py-1 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none text-primary">LABS</span>
+    </a>
+    <a class="group relative flex items-center justify-center w-full h-12 text-on-surface-variant opacity-50 hover:opacity-100 hover:bg-surface-container-high cursor-target transition-all duration-200" href="about.html" title="CONTACTO">
+      <span class="material-symbols-outlined">alternate_email</span>
+      <span class="absolute left-full ml-4 font-label-mono text-label-mono bg-surface-container border border-on-surface/10 px-2 py-1 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none text-primary">CONTACTO</span>
+    </a>
+  </div>
+  <div class="mt-auto flex flex-col items-center gap-4">
+    <div class="w-8 h-8 border border-on-surface/20 rounded-full overflow-hidden">
+      <img alt="Portrait" class="w-full h-full object-cover grayscale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZ3p4ZVK-gHgYRgouNEwxbqcZxnHHNollyqse5uOyn2yqWCz70GEww5yoA-u0x7Sl-V2VMtfRpm-E5OtCOdXRexbUPMKtHA7B-0CsJWJV6WlvxBxw6sBPbiBcNbKV_3HwJe_bwuJBi74B_mD9y40GSIACU3uf_AUzxUSaEwvJ6owis_CD_q2WoqQFS3CoBTGbta9wSOwbBOPNgQ0nLJT0tW6z1dO46GHMyfuiwcR6OWbVQtzSV4AtPjV6bpGCq-AjKaFiyfCAcpMtG"/>
+    </div>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main class="w-full min-h-screen md:pl-20 pt-[56px] md:pt-0 flex flex-col">
+
+  <!-- HERO SECTION -->
+  <section class="flex-grow flex flex-col justify-center px-margin-mobile md:px-margin-desktop py-16 md:py-section-gap relative min-h-screen">
+
+    <!-- Animated grid lines -->
+    <div class="grid-lines-bg">
+      <div class="grid-line-v" style="left:25%"></div>
+      <div class="grid-line-v" style="left:50%"></div>
+      <div class="grid-line-v" style="left:75%"></div>
+      <div class="grid-line-v" style="left:8.33%"></div>
+    </div>
+
+    <!-- Purple ambient glow -->
+    <div style="position:absolute;top:20%;left:15%;width:400px;height:400px;background:radial-gradient(circle,rgba(188,19,254,0.08) 0%,transparent 70%);pointer-events:none;border-radius:50%;animation:glowPulse 4s ease-in-out infinite;"></div>
+
+    <div class="relative z-10 max-w-container-max mx-auto w-full grid grid-cols-1 md:grid-cols-12 gap-gutter">
+
+      <!-- STATUS BADGE -->
+      <div class="md:col-span-12 mb-6">
+        <p class="font-label-mono text-label-mono text-primary uppercase tracking-[0.2em] flex items-center gap-3 reveal d100">
+          <span class="status-dot"></span>
+          <span id="status-label">ESTADO: ACTIVO — SYS.V.3.1.0</span>
+          <span class="w-8 h-px bg-primary/50 inline-block"></span>
+          <span class="opacity-50">2026</span>
+        </p>
+      </div>
+
+      <!-- MAIN HEADLINE -->
+      <div class="md:col-span-12 mb-12">
+        <div class="hero-title-wrap">
+          <h1 class="hero-title-inner font-display-xl-mobile md:font-display-xl text-display-xl-mobile md:text-display-xl text-on-surface uppercase leading-none">
+            <span class="glitch" data-text="[TU_NOMBRE]">[TU_NOMBRE]</span>
+          </h1>
+        </div>
+        <div class="hero-title-wrap mt-2">
+          <h1 class="hero-title-inner d400 font-display-xl-mobile md:font-display-xl text-display-xl-mobile md:text-display-xl uppercase leading-none"
+              style="color:rgba(229,226,225,0.15); -webkit-text-stroke: 1px rgba(235,178,255,0.3);">
+            / [TU_APELLIDO]
+          </h1>
+        </div>
+      </div>
+
+      <!-- TAGLINE + CTA — full width on mobile, right column on desktop -->
+      <div class="md:col-span-5 md:col-start-8 flex flex-col justify-end reveal d300 mt-8 md:mt-0">
+        <p class="font-body-lg text-body-lg text-on-surface-variant mb-8 md:mb-12 border-l-2 border-primary pl-6 py-2 text-[16px] md:text-[18px]">
+          Creo experiencias digitales que desafían lo convencional.<br/>
+          Rechazo el estándar, abrazo lo crudo.
+        </p>
+        <div class="flex flex-wrap items-center gap-4">
+          <button class="btn-brutalist px-6 md:px-8 py-3 md:py-4 font-label-mono text-label-mono uppercase text-on-surface cursor-target flex items-center gap-3">
+            <span>EMPEZAR PROYECTO</span>
+            <span class="material-symbols-outlined text-[16px]" style="position:relative;z-index:1;">arrow_forward</span>
+          </button>
+          <a href="work.html" class="font-label-mono text-label-mono text-on-surface-variant hover:text-primary transition-colors duration-200 cursor-target flex items-center gap-2 nav-link">
+            VER TRABAJOS
+          </a>
+        </div>
+      </div>
+
+      <!-- STATS ROW -->
+      <div class="md:col-span-12 mt-12 md:mt-24 pt-8 border-t border-on-surface/10 grid grid-cols-3 gap-4 md:gap-8">
+        <div class="counter-item d100">
+          <div class="font-headline-lg-mobile text-[28px] md:text-[48px] text-on-surface mb-1" data-count="12">0</div>
+          <div class="font-label-mono text-on-surface-variant" style="font-size:10px;letter-spacing:0.08em;">AÑOS_ACTIVO</div>
+        </div>
+        <div class="counter-item d200">
+          <div class="font-headline-lg-mobile text-[28px] md:text-[48px] text-on-surface mb-1" data-count="86">0</div>
+          <div class="font-label-mono text-on-surface-variant" style="font-size:10px;letter-spacing:0.08em;">PROY_LANZADOS</div>
+        </div>
+        <div class="counter-item d300">
+          <div class="font-headline-lg-mobile text-[28px] md:text-[48px] text-on-surface mb-1" data-count="99">0</div>
+          <div class="font-label-mono text-on-surface-variant" style="font-size:10px;letter-spacing:0.08em;">SATISFACCIÓN</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- SCROLL INDICATOR -->
+    <div class="absolute bottom-12 left-margin-mobile md:left-margin-desktop font-label-mono text-label-mono text-on-surface-variant uppercase flex items-center gap-4 cursor-target reveal d500">
+      DESPLÁZATE
+      <span class="w-px h-12 bg-on-surface-variant inline-block scroll-indicator-line"></span>
+    </div>
+
+  </section>
+
+  <!-- MARQUEE STRIP -->
+  <div class="border-t border-b border-on-surface/10 py-4 overflow-hidden bg-surface-container-lowest">
+    <div class="marquee-track font-label-mono text-label-mono text-on-surface-variant uppercase">
+      <span class="px-8">DISEÑO_WEB</span><span class="text-primary px-2">✦</span>
+      <span class="px-8">SISTEMAS_UI/UX</span><span class="text-primary px-2">✦</span>
+      <span class="px-8">MOTION_DESIGN</span><span class="text-primary px-2">✦</span>
+      <span class="px-8">DIRECCIÓN_CREATIVA</span><span class="text-primary px-2">✦</span>
+      <span class="px-8">ING_FRONTEND</span><span class="text-primary px-2">✦</span>
+      <span class="px-8">IDENTIDAD_MARCA</span><span class="text-primary px-2">✦</span>
+      <span class="px-8">VIZ_DATOS</span><span class="text-primary px-2">✦</span>
+      <span class="px-8">EXPERIENCIAS_3D</span><span class="text-primary px-2">✦</span>
+      <!-- duplicate for seamless loop -->
+      <span class="px-8">DISEÑO_WEB</span><span class="text-primary px-2">✦</span>
+      <span class="px-8">SISTEMAS_UI/UX</span><span class="text-primary px-2">✦</span>
+      <span class="px-8">MOTION_DESIGN</span><span class="text-primary px-2">✦</span>
+      <span class="px-8">DIRECCIÓN_CREATIVA</span><span class="text-primary px-2">✦</span>
+      <span class="px-8">ING_FRONTEND</span><span class="text-primary px-2">✦</span>
+      <span class="px-8">IDENTIDAD_MARCA</span><span class="text-primary px-2">✦</span>
+      <span class="px-8">VIZ_DATOS</span><span class="text-primary px-2">✦</span>
+      <span class="px-8">EXPERIENCIAS_3D</span><span class="text-primary px-2">✦</span>
+    </div>
+  </div>
+
+</main>
+
+<style>
+  @keyframes fadeDown { from { opacity:0; transform:translateY(-12px); } to { opacity:1; transform:translateY(0); } }
+  @keyframes fadeRight { from { opacity:0; transform:translateX(-12px); } to { opacity:1; transform:translateX(0); } }
+  @keyframes glowPulse {
+    0%,100% { opacity:0.6; transform:scale(1); }
+    50% { opacity:1; transform:scale(1.1); }
+  }
+</style>
+
+<script>
+  /* ── PAGE LOADER ── */
+  const loaderEl  = document.getElementById('page-loader');
+  const loaderBar = document.getElementById('loader-bar');
+  const loaderTxt = document.getElementById('loader-text');
+  const steps = ['INIT_RENDER...','LOAD_ASSETS...','BOOT_SEQUENCE...','READY.'];
+  let prog = 0, stepIdx = 0;
+  const loadTimer = setInterval(() => {
+    prog = Math.min(prog + Math.random() * 18, 100);
+    loaderBar.style.width = prog + '%';
+    if (prog > 25 && stepIdx < 1) { stepIdx=1; loaderTxt.textContent = steps[1]; }
+    if (prog > 55 && stepIdx < 2) { stepIdx=2; loaderTxt.textContent = steps[2]; }
+    if (prog > 85 && stepIdx < 3) { stepIdx=3; loaderTxt.textContent = steps[3]; }
+    if (prog >= 100) {
+      clearInterval(loadTimer);
+      setTimeout(() => loaderEl.classList.add('done'), 400);
+    }
+  }, 60);
+
+  /* ── CUSTOM CURSOR ── */
+  const dot  = document.getElementById('cursor-dot');
+  const ring = document.getElementById('cursor-ring');
+  let mx=0, my=0, rx=0, ry=0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    dot.style.left  = mx + 'px';
+    dot.style.top   = my + 'px';
+  });
+
+  // Ring follows with lag
+  (function animRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top  = ry + 'px';
+    requestAnimationFrame(animRing);
+  })();
+
+  document.querySelectorAll('.cursor-target, a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => { dot.classList.add('active'); ring.classList.add('active'); });
+    el.addEventListener('mouseleave', () => { dot.classList.remove('active'); ring.classList.remove('active'); });
+  });
+  document.addEventListener('mousedown',  () => dot.classList.add('clicking'));
+  document.addEventListener('mouseup',    () => dot.classList.remove('clicking'));
+
+  /* ── SCROLL REVEAL ── */
+  const revealObs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); } });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal, .reveal-left, .counter-item').forEach(el => revealObs.observe(el));
+
+  /* ── COUNTER ANIMATION ── */
+  const counterObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      const target = +el.dataset.count;
+      const suffix = el.dataset.suffix || '';
+      let cur = 0;
+      const step = target / 60;
+      const timer = setInterval(() => {
+        cur = Math.min(cur + step, target);
+        el.textContent = Math.round(cur) + suffix;
+        if (cur >= target) clearInterval(timer);
+      }, 16);
+      counterObs.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('[data-count]').forEach(el => counterObs.observe(el));
+
+  /* ── TEXT SCRAMBLE on headline ── */
+  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ_/\\|[]{}0123456789';
+  function scramble(el, finalText, duration=1200) {
+    let iteration = 0;
+    const total = finalText.length;
+    const interval = setInterval(() => {
+      el.textContent = finalText.split('').map((ch, idx) => {
+        if (idx < Math.floor(iteration)) return ch;
+        return ch === ' ' ? ' ' : chars[Math.floor(Math.random() * chars.length)];
+      }).join('');
+      iteration += total / (duration / 30);
+      if (iteration >= total) { el.textContent = finalText; clearInterval(interval); }
+    }, 30);
+  }
+
+  // Trigger scramble after loader
+  setTimeout(() => {
+    const glitchEl = document.querySelector('.glitch');
+    if (glitchEl) scramble(glitchEl, '[TU_NOMBRE]', 1400);
+  }, 2000);
+
+  /* ── STATUS LABEL typewriter ── */
+  const statusEl = document.getElementById('status-label');
+  const statusText = 'ESTADO: ACTIVO — SYS.V.3.1.0';
+  statusEl.textContent = '';
+  let si = 0;
+  function typeStatus() {
+    if (si < statusText.length) {
+      statusEl.textContent += statusText[si++];
+      setTimeout(typeStatus, 40 + Math.random()*30);
+    }
+  }
+  setTimeout(typeStatus, 2200);
+
+  /* ── MAGNETIC BUTTONS ── */
+  document.querySelectorAll('.btn-brutalist').forEach(btn => {
+    btn.addEventListener('mousemove', e => {
+      const r = btn.getBoundingClientRect();
+      const x = e.clientX - r.left - r.width/2;
+      const y = e.clientY - r.top  - r.height/2;
+      btn.style.transform = `translate(${x*0.15}px,${y*0.15}px)`;
+    });
+    btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
+  });
+</script>
+</body>
+</html>

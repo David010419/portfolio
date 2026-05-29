@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Trabajos Seleccionados — [TU_NOMBRE]</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode:"class",
+    theme:{
+      extend:{
+        colors:{
+          "on-primary-container":"#ffffff","on-primary":"#520072","surface-container-high":"#2a2a2a",
+          "background":"#131313","on-error":"#690005","on-tertiary":"#2f3131",
+          "on-error-container":"#ffdad6","error-container":"#93000a","on-surface":"#e5e2e1",
+          "inverse-primary":"#9800d0","error":"#ffb4ab","inverse-surface":"#e5e2e1",
+          "secondary-container":"#474646","on-background":"#e5e2e1","on-primary-fixed":"#320047",
+          "primary":"#ebb2ff","tertiary":"#c6c6c7","surface-bright":"#393939",
+          "secondary-fixed":"#e5e2e1","on-tertiary-container":"#ffffff","on-surface-variant":"#d4c0d7",
+          "surface":"#131313","surface-container-lowest":"#0e0e0e","surface-container-highest":"#353535",
+          "tertiary-container":"#757777","surface-tint":"#ebb2ff","surface-dim":"#131313",
+          "surface-container":"#20201f","on-tertiary-fixed-variant":"#454747","on-tertiary-fixed":"#1a1c1c",
+          "outline":"#9d8ba0","surface-container-low":"#1c1b1b","outline-variant":"#504254",
+          "on-primary-fixed-variant":"#74009f","on-secondary-fixed":"#1c1b1b",
+          "on-secondary-fixed-variant":"#474646","primary-fixed":"#f8d8ff",
+          "secondary-fixed-dim":"#c9c6c5","surface-variant":"#353535",
+          "on-secondary-container":"#b7b4b4","tertiary-fixed-dim":"#c6c6c7",
+          "inverse-on-surface":"#313030","tertiary-fixed":"#e2e2e2","secondary":"#c9c6c5",
+          "primary-container":"#bc13fe","on-secondary":"#313030","primary-fixed-dim":"#ebb2ff"
+        },
+        borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},
+        spacing:{
+          "margin-mobile":"24px","section-gap":"160px","unit":"8px",
+          "margin-desktop":"80px","gutter":"32px","container-max":"1440px"
+        },
+        fontFamily:{
+          "headline-lg-mobile":["Playfair Display"],"display-xl":["Playfair Display"],
+          "label-mono":["JetBrains Mono"],"headline-lg":["Playfair Display"],
+          "display-xl-mobile":["Playfair Display"],"body-lg":["JetBrains Mono"],"body-md":["JetBrains Mono"]
+        },
+        fontSize:{
+          "headline-lg-mobile":["40px",{"lineHeight":"44px","letterSpacing":"-0.01em","fontWeight":"700"}],
+          "display-xl":["120px",{"lineHeight":"110px","letterSpacing":"-0.04em","fontWeight":"900"}],
+          "label-mono":["12px",{"lineHeight":"16px","letterSpacing":"0.1em","fontWeight":"500"}],
+          "headline-lg":["64px",{"lineHeight":"72px","letterSpacing":"-0.02em","fontWeight":"700"}],
+          "display-xl-mobile":["64px",{"lineHeight":"60px","letterSpacing":"-0.02em","fontWeight":"900"}],
+          "body-lg":["18px",{"lineHeight":"28px","letterSpacing":"0em","fontWeight":"400"}],
+          "body-md":["16px",{"lineHeight":"24px","letterSpacing":"0em","fontWeight":"400"}]
+        }
+      }
+    }
+  }
+</script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body { background-color:#131313; color:#e5e2e1; cursor:none; overflow-x:hidden; }
+  ::selection { background:#ebb2ff; color:#131313; }
+
+  /* NOISE */
+  .noise-overlay {
+    position:fixed; inset:0; pointer-events:none; z-index:9990; opacity:0.04;
+    background-image:url('data:image/svg+xml;utf8,<svg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" stitchTiles="stitch"/></filter><rect width="100%25" height="100%25" filter="url(%23n)"/></svg>');
+    animation: noiseShift 0.5s steps(2) infinite;
+  }
+  @keyframes noiseShift {
+    0%  {transform:translate(0,0);}  25% {transform:translate(-2px,1px);}
+    50% {transform:translate(1px,-2px);} 75% {transform:translate(2px,1px);}
+    100%{transform:translate(-1px,2px);}
+  }
+
+  /* SCAN LINE */
+  .scan-line {
+    position:fixed; left:0; top:0; width:100%; height:2px;
+    background:linear-gradient(to bottom, transparent, rgba(235,178,255,0.1), transparent);
+    pointer-events:none; z-index:9991; animation: scanAnim 8s linear infinite;
+  }
+  @keyframes scanAnim { 0%{top:-2px;} 100%{top:100vh;} }
+
+  /* CURSOR */
+  #cursor-dot {
+    position:fixed; top:0; left:0; width:8px; height:8px;
+    background:#ebb2ff; border-radius:50%; pointer-events:none; z-index:9999;
+    transform:translate(-50%,-50%);
+    transition:width 0.15s,height 0.15s,background 0.15s,border 0.15s;
+  }
+  #cursor-ring {
+    position:fixed; top:0; left:0; width:40px; height:40px;
+    border:1px solid rgba(235,178,255,0.4); border-radius:50%;
+    pointer-events:none; z-index:9998; transform:translate(-50%,-50%);
+    transition:width 0.4s cubic-bezier(0.16,1,0.3,1),height 0.4s cubic-bezier(0.16,1,0.3,1),border-color 0.3s;
+  }
+  #cursor-dot.active  { width:5px; height:5px; }
+  #cursor-ring.active { width:56px; height:56px; border-color:#ebb2ff; }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar{width:6px;}
+  ::-webkit-scrollbar-track{background:#131313;}
+  ::-webkit-scrollbar-thumb{background:rgba(235,178,255,0.3);}
+  ::-webkit-scrollbar-thumb:hover{background:#ebb2ff;}
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity:0; transform:translateY(40px);
+    transition:opacity 0.9s cubic-bezier(0.16,1,0.3,1), transform 0.9s cubic-bezier(0.16,1,0.3,1);
+  }
+  .reveal.in { opacity:1; transform:translateY(0); }
+  .d1{transition-delay:0.05s;} .d2{transition-delay:0.15s;}
+  .d3{transition-delay:0.25s;} .d4{transition-delay:0.35s;}
+  .d5{transition-delay:0.45s;}
+
+  /* PROJECT CARD */
+  .project-card {
+    border:1px solid rgba(229,226,225,0.08);
+    transition: border-color 0.3s, box-shadow 0.3s, transform 0.5s cubic-bezier(0.16,1,0.3,1);
+    position:relative; overflow:hidden;
+  }
+  .project-card:hover {
+    border-color:#ebb2ff;
+    box-shadow: 4px 4px 0 #ebb2ff;
+    transform: translate(-2px,-2px);
+  }
+
+  /* Image container */
+  .card-img-wrap { overflow:hidden; position:relative; }
+  .card-img-wrap img {
+    width:100%; height:100%; object-fit:cover;
+    filter:grayscale(100%) contrast(1.15);
+    transform:scale(1.0);
+    transition: filter 0.6s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1);
+  }
+  .project-card:hover .card-img-wrap img {
+    filter:grayscale(0%) contrast(1);
+    transform:scale(1.06);
+  }
+
+  /* Overlay that slides up on hover */
+  .card-overlay {
+    position:absolute; bottom:0; left:0; right:0;
+    padding:16px;
+    background:linear-gradient(to top, rgba(13,13,13,0.95) 0%, transparent 100%);
+    transform:translateY(100%);
+    transition:transform 0.5s cubic-bezier(0.16,1,0.3,1);
+    pointer-events:none;
+  }
+  .project-card:hover .card-overlay { transform:translateY(0); }
+
+  /* Number overlay */
+  .card-number {
+    position:absolute; top:12px; left:12px;
+    font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.1em;
+    color:rgba(229,226,225,0.4); z-index:2;
+    transition: color 0.3s;
+  }
+  .project-card:hover .card-number { color:#ebb2ff; }
+
+  /* BTN */
+  .btn-brutalist {
+    border:1px solid rgba(229,226,225,0.25); position:relative; overflow:hidden;
+    transition: border-color 0s, box-shadow 0s, transform 0.3s cubic-bezier(0.23,1,0.32,1);
+  }
+  .btn-brutalist::after {
+    content:''; position:absolute; inset:0; background:#ebb2ff;
+    transform:scaleY(0); transform-origin:bottom;
+    transition: transform 0.4s cubic-bezier(0.16,1,0.3,1); z-index:0;
+  }
+  .btn-brutalist:hover::after { transform:scaleY(1); }
+  .btn-brutalist:hover { border-color:#ebb2ff; box-shadow:4px 4px 0 #ebb2ff; }
+  .btn-brutalist span { position:relative; z-index:1; }
+  .btn-brutalist:hover span { color:#131313; }
+
+  /* NAV LINK */
+  .nav-link { position:relative; }
+  .nav-link::after {
+    content:''; position:absolute; bottom:-2px; left:0; width:0; height:1px;
+    background:#ebb2ff; transition:width 0.3s ease;
+  }
+  .nav-link:hover::after { width:100%; }
+
+  /* MARQUEE */
+  .marquee-wrap { overflow:hidden; }
+  .marquee-track {
+    display:flex; width:max-content;
+    animation:marqueeRun 25s linear infinite;
+  }
+  .marquee-track:hover { animation-play-state:paused; }
+  @keyframes marqueeRun { from{transform:translateX(0);} to{transform:translateX(-50%);} }
+
+  /* STATUS DOT */
+  .status-dot {
+    width:8px; height:8px; background:#ebb2ff; border-radius:50%;
+    animation:pulseDot 2s ease-in-out infinite; flex-shrink:0;
+  }
+  @keyframes pulseDot {
+    0%,100%{box-shadow:0 0 0 0 rgba(235,178,255,0.6);}
+    50%{box-shadow:0 0 0 8px rgba(235,178,255,0);}
+  }
+
+  /* TITLE REVEAL */
+  .title-wrap { overflow:hidden; }
+  .title-inner {
+    display:block; transform:translateY(110%);
+    animation: slideUp 1.2s cubic-bezier(0.16,1,0.3,1) 0.2s forwards;
+  }
+  @keyframes slideUp { to { transform:translateY(0); } }
+
+  .material-symbols-outlined {
+    font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;
+  }
+</style>
+</head>
+<body class="antialiased min-h-screen">
+
+<!-- OVERLAYS -->
+<div class="noise-overlay"></div>
+<div class="scan-line"></div>
+
+<!-- CURSOR -->
+<div id="cursor-dot"></div>
+<div id="cursor-ring"></div>
+
+<!-- TOP NAV (Mobile) -->
+<nav class="md:hidden bg-background/40 backdrop-blur-xl fixed top-0 w-full z-50 flex justify-between items-center px-margin-mobile py-unit border-b border-on-surface/10">
+  <div class="font-body-lg font-bold tracking-tighter text-on-surface uppercase text-[18px]">[TU_NOMBRE]</div>
+  <div class="flex gap-4">
+    <a class="nav-link text-on-surface-variant font-label-mono text-label-mono hover:text-on-surface cursor-target px-2 py-1" href="work.html">TRABAJOS</a>
+    <a class="nav-link text-on-surface-variant font-label-mono text-label-mono hover:text-on-surface cursor-target px-2 py-1" href="#">ARCHIVO</a>
+  </div>
+</nav>
+
+<!-- SIDE NAV (Desktop) -->
+<nav class="hidden md:flex bg-surface-container fixed left-0 top-0 h-full w-20 z-40 flex-col items-center py-8 border-r border-on-surface/10">
+  <div class="font-label-mono text-label-mono text-on-surface mb-12 opacity-20" style="writing-mode:vertical-rl;transform:rotate(180deg);">ELITE</div>
+  <div class="flex flex-col gap-8 flex-grow justify-center">
+    <a class="group relative flex items-center justify-center w-full h-12 text-primary border-l-4 border-primary bg-primary/5 cursor-target" href="work.html" title="GALLERY">
+      <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">grid_view</span>
+      <span class="absolute left-full ml-4 font-label-mono text-label-mono bg-surface-container border border-on-surface/10 px-2 py-1 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none text-primary">GALERÍA</span>
+    </a>
+    <a class="group relative flex items-center justify-center w-full h-12 text-on-surface-variant opacity-50 hover:opacity-100 hover:bg-surface-container-high cursor-target transition-all duration-200" href="about.html" title="ABOUT">
+      <span class="material-symbols-outlined">person</span>
+      <span class="absolute left-full ml-4 font-label-mono text-label-mono bg-surface-container border border-on-surface/10 px-2 py-1 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none text-primary">ABOUT</span>
+    </a>
+    <a class="group relative flex items-center justify-center w-full h-12 text-on-surface-variant opacity-50 hover:opacity-100 hover:bg-surface-container-high cursor-target transition-all duration-200" href="#" title="LABS">
+      <span class="material-symbols-outlined">science</span>
+      <span class="absolute left-full ml-4 font-label-mono text-label-mono bg-surface-container border border-on-surface/10 px-2 py-1 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none text-primary">LABS</span>
+    </a>
+    <a class="group relative flex items-center justify-center w-full h-12 text-on-surface-variant opacity-50 hover:opacity-100 hover:bg-surface-container-high cursor-target transition-all duration-200" href="about.html" title="CONNECT">
+      <span class="material-symbols-outlined">alternate_email</span>
+      <span class="absolute left-full ml-4 font-label-mono text-label-mono bg-surface-container border border-on-surface/10 px-2 py-1 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none text-primary">CONNECT</span>
+    </a>
+  </div>
+  <div class="mt-auto flex flex-col items-center gap-4">
+    <div class="w-8 h-8 border border-on-surface/20 rounded-full overflow-hidden">
+      <img alt="Portrait" class="w-full h-full object-cover grayscale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZ3p4ZVK-gHgYRgouNEwxbqcZxnHHNollyqse5uOyn2yqWCz70GEww5yoA-u0x7Sl-V2VMtfRpm-E5OtCOdXRexbUPMKtHA7B-0CsJWJV6WlvxBxw6sBPbiBcNbKV_3HwJe_bwuJBi74B_mD9y40GSIACU3uf_AUzxUSaEwvJ6owis_CD_q2WoqQFS3CoBTGbta9wSOwbBOPNgQ0nLJT0tW6z1dO46GHMyfuiwcR6OWbVQtzSV4AtPjV6bpGCq-AjKaFiyfCAcpMtG"/>
+    </div>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main class="md:ml-20 pt-24 md:pt-margin-desktop px-margin-mobile md:px-margin-desktop pb-16 md:pb-section-gap min-h-screen">
+
+  <!-- HEADER -->
+  <header class="mb-12 md:mb-24 max-w-container-max mx-auto">
+
+    <!-- Status -->
+    <div class="flex items-center gap-3 mb-8 reveal d1">
+      <span class="status-dot"></span>
+      <span class="font-label-mono text-label-mono text-primary uppercase tracking-[0.2em]">ARCHIVO.V4 — 4 TRABAJOS SELECCIONADOS</span>
+    </div>
+
+    <!-- Big title -->
+    <div class="title-wrap mb-10">
+      <h1 class="title-inner font-display-xl-mobile md:font-display-xl text-display-xl-mobile md:text-display-xl text-on-surface uppercase">
+        Trabajos<br/>Seleccionados_
+      </h1>
+    </div>
+
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 md:gap-8 border-b border-on-surface/20 pb-6 md:pb-8 reveal d2">
+      <p class="font-body-md text-body-md max-w-xl text-on-surface-variant">
+        Un archivo curado de experiencias digitales de alta fidelidad. Explora la intersección del arte y la tecnología.
+      </p>
+      <button class="btn-brutalist font-label-mono text-label-mono uppercase px-6 py-3 cursor-target text-on-surface flex items-center gap-2">
+        <span>INICIAR_PROYECTO</span>
+        <span class="material-symbols-outlined text-[14px]" style="position:relative;z-index:1;">arrow_forward</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- FILTER TABS -->
+  <div class="flex flex-wrap gap-2 mb-8 md:mb-12 max-w-container-max mx-auto reveal d2">
+    <button class="filter-tab active font-label-mono text-label-mono uppercase px-4 py-2 border border-primary bg-primary/10 text-primary cursor-target transition-all duration-200" data-filter="all">TODOS</button>
+    <button class="filter-tab font-label-mono text-label-mono uppercase px-4 py-2 border border-on-surface/20 text-on-surface-variant hover:border-primary hover:text-primary cursor-target transition-all duration-200" data-filter="WEB_GL">WEB_GL</button>
+    <button class="filter-tab font-label-mono text-label-mono uppercase px-4 py-2 border border-on-surface/20 text-on-surface-variant hover:border-primary hover:text-primary cursor-target transition-all duration-200" data-filter="UI_UX">UI/UX</button>
+    <button class="filter-tab font-label-mono text-label-mono uppercase px-4 py-2 border border-on-surface/20 text-on-surface-variant hover:border-primary hover:text-primary cursor-target transition-all duration-200" data-filter="DATA_VIZ">DATOS</button>
+    <button class="filter-tab font-label-mono text-label-mono uppercase px-4 py-2 border border-on-surface/20 text-on-surface-variant hover:border-primary hover:text-primary cursor-target transition-all duration-200" data-filter="BRAND">MARCA</button>
+  </div>
+
+  <!-- GALLERY GRID -->
+  <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter max-w-container-max mx-auto" id="gallery-grid">
+
+    <!-- PROJECT 01 — Large (8 cols) -->
+    <article class="md:col-span-8 project-card p-4 flex flex-col gap-4 cursor-target reveal d1" data-category="WEB_GL">
+      <div class="card-number">01 / 04</div>
+      <div class="card-img-wrap w-full aspect-[16/9] bg-surface-container relative">
+        <img alt="Neon_Void" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1k1Rrp1_ZNaXXrLjweZGKi9T7DT-ehOoEzpL7BT4kfyI2mEDxooQ3Oczz5CLF25i7XVA8GgKqf83WNJjDd5byj-XhtsilPtli2FVoCYT_TZj4vWA04kFRuN_Zee7gIy5qYs7UJglfVE9QABPx9u_XX1rpGzxEArEFOTbY2alfi-F2VW1JB-VwjCCOAOMzGmwwlyI2pw31jPg-4Ui3aVLOgjdjTDZHnmHPDEQHtj9o_9XitnQoOzlmklLpVOy7JwyxHwlax_XJ1stO"/>
+        <div class="card-overlay">
+          <p class="font-label-mono text-label-mono text-on-surface-variant mb-2">Entorno WebGL generativo con manipulación de shaders en tiempo real y procesamiento de audio reactivo.</p>
+          <a class="inline-flex items-center gap-2 font-label-mono text-label-mono text-primary cursor-target" href="project.html">
+            VER CASO COMPLETO <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+      <div class="flex justify-between items-end">
+        <h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg uppercase tracking-tighter">Neon_Void</h2>
+        <span class="font-label-mono text-label-mono border border-primary/50 px-2 py-1 text-primary">WEB_GL</span>
+      </div>
+    </article>
+
+    <!-- PROJECT 02 — Small (4 cols) -->
+    <article class="md:col-span-4 project-card p-4 flex flex-col gap-4 cursor-target reveal d2 md:mt-24" data-category="UI_UX">
+      <div class="card-number">02 / 04</div>
+      <div class="card-img-wrap w-full aspect-square bg-surface-container relative">
+        <img alt="SYS_ERR" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCT87n1hrgVd4btjMSkmoZEwzD0O2Qa02tzmi3QRVC7p9VCzT8Ao55anh2rrggPEdESyGtuYPTgGGhCKW6DrDEubAuKsFO81VwyN9sTmqtGXNodpMKJJzk_huczGU0MLWzmlYy0bbzwaaWYI0BBOpwUSdj0LdCHITWl7ICVgD92DZC0PC43wpKCaMWmJ5fTaRsrS6QdrLY-8mNqNwuNuVm9YuSJpn0sUkcnhQ8cbzdXxARukmBlurd5UFqvNE2LK5gyx6-cp0t3EBlp"/>
+        <div class="card-overlay">
+          <p class="font-label-mono text-label-mono text-on-surface-variant mb-2">Sistema UI brutalista que explora la estética de los estados de fallo del sistema como lenguaje de diseño.</p>
+          <a class="inline-flex items-center gap-2 font-label-mono text-label-mono text-primary cursor-target" href="project.html">
+            VER CASO COMPLETO <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+      <div class="flex justify-between items-end mt-auto">
+        <h2 class="font-headline-lg-mobile text-headline-lg-mobile uppercase tracking-tighter">SYS_ERR</h2>
+        <span class="font-label-mono text-label-mono border border-primary/50 px-2 py-1 text-primary">UI_UX</span>
+      </div>
+    </article>
+
+    <!-- PROJECT 03 — Medium (6 cols) -->
+    <article class="md:col-span-6 project-card p-4 flex flex-col gap-4 cursor-target reveal d3" data-category="DATA_VIZ">
+      <div class="card-number">03 / 04</div>
+      <div class="card-img-wrap w-full aspect-[4/3] bg-surface-container relative">
+        <img alt="DATA_SCAPE" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrggeimx6yAreq_iwE4TNnmBpa8qSPiXD6VINkrSWIs0404xPim74fTjR_hAfwghfvZy2C8-PGwKA_zSojtc1VVBpRqoWTphf3wM-2GNJI6Ycpg4feEjboGLApdjsjYkZHtxyY1uTLXNN9gCFHV-PA4eH5ORmI3_8L19HtyiTEMprORI7p_2cbOIBTBP5aSuVsE02scCQ4NWpA1arL4lTPl9-j4f0rOOTWMajcv1RIByCle70N_ryod0FVKVOSzDpdAb7zAZ5D-x6v"/>
+        <div class="card-overlay">
+          <p class="font-label-mono text-label-mono text-on-surface-variant mb-2">Sistema de visualización de datos que mapea telemetría de infraestructura urbana en geometría abstracta.</p>
+          <a class="inline-flex items-center gap-2 font-label-mono text-label-mono text-primary cursor-target" href="project.html">
+            VER CASO COMPLETO <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+      <div class="flex justify-between items-end">
+        <h2 class="font-headline-lg-mobile text-headline-lg-mobile uppercase tracking-tighter">DATA_SCAPE</h2>
+        <span class="font-label-mono text-label-mono border border-primary/50 px-2 py-1 text-primary">DATA_VIZ</span>
+      </div>
+    </article>
+
+    <!-- PROJECT 04 — Medium (6 cols) -->
+    <article class="md:col-span-6 project-card p-4 flex flex-col gap-4 cursor-target reveal d4 md:-mt-16" data-category="BRAND">
+      <div class="card-number">04 / 04</div>
+      <div class="card-img-wrap w-full aspect-[4/3] bg-surface-container relative">
+        <img alt="IRON_CORE" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtKuF5_1q8aq-UCJcTUUG_saKO013j8osSfuV0s82A5U7E1hiNHq7TagjSE17E0bx0j6lQD3mCL_WdbLoihWDtbLKz1OiSzzyQrzv1nUEJS0yQCkZXo075YbMQeH-2LrwyK5irobR6fJ2dH7PHl_J7P_nhOLbSqEC2_44Mb-ls-BJluZRaGrk1jMBaoljg9SiiIunpow53XgJ88ZyaZp_oQgOkAABO4qnTRA_DRx9NjpQqcCJIL5ELeYIjATgMzPb0g8lsGRkSqapO"/>
+        <div class="card-overlay">
+          <p class="font-label-mono text-label-mono text-on-surface-variant mb-2">Sistema de identidad de marca industrial sobre estética de materiales en bruto y tipografía de era máquina.</p>
+          <a class="inline-flex items-center gap-2 font-label-mono text-label-mono text-primary cursor-target" href="project.html">
+            VER CASO COMPLETO <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+      <div class="flex justify-between items-end">
+        <h2 class="font-headline-lg-mobile text-headline-lg-mobile uppercase tracking-tighter">IRON_CORE</h2>
+        <span class="font-label-mono text-label-mono border border-primary/50 px-2 py-1 text-primary">MARCA</span>
+      </div>
+    </article>
+
+  </div>
+
+</main>
+
+<!-- MARQUEE STRIP -->
+<div class="md:ml-20 border-t border-on-surface/10 py-3 overflow-hidden bg-surface-container-lowest">
+  <div class="marquee-wrap">
+    <div class="marquee-track font-label-mono text-label-mono text-on-surface-variant uppercase">
+      <span class="px-6">NEON_VOID</span><span class="text-primary px-2">—</span>
+      <span class="px-6">SYS_ERR</span><span class="text-primary px-2">—</span>
+      <span class="px-6">DATA_SCAPE</span><span class="text-primary px-2">—</span>
+      <span class="px-6">IRON_CORE</span><span class="text-primary px-2">—</span>
+      <span class="px-6">NEURAL_ARCH</span><span class="text-primary px-2">—</span>
+      <span class="px-6">VOID_SIGNAL</span><span class="text-primary px-2">—</span>
+      <span class="px-6">NEON_VOID</span><span class="text-primary px-2">—</span>
+      <span class="px-6">SYS_ERR</span><span class="text-primary px-2">—</span>
+      <span class="px-6">DATA_SCAPE</span><span class="text-primary px-2">—</span>
+      <span class="px-6">IRON_CORE</span><span class="text-primary px-2">—</span>
+      <span class="px-6">NEURAL_ARCH</span><span class="text-primary px-2">—</span>
+      <span class="px-6">VOID_SIGNAL</span><span class="text-primary px-2">—</span>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="md:ml-20 bg-background w-full py-16 md:py-section-gap px-margin-mobile md:px-margin-desktop flex flex-col md:flex-row justify-between items-end border-t border-on-surface/20">
+  <div class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-8 md:mb-0 uppercase tracking-tighter max-w-md reveal">
+    FIN_DE_<br/>LÍNEA_
+  </div>
+  <div class="flex flex-col items-end gap-8 reveal d2">
+    <nav class="flex flex-wrap justify-end gap-6">
+      <a class="nav-link font-label-mono text-label-mono uppercase text-on-surface-variant hover:text-primary transition-colors duration-200 cursor-target" href="#">LINKEDIN</a>
+      <a class="nav-link font-label-mono text-label-mono uppercase text-on-surface-variant hover:text-primary transition-colors duration-200 cursor-target" href="#">GITHUB</a>
+      <a class="nav-link font-label-mono text-label-mono uppercase text-on-surface-variant hover:text-primary transition-colors duration-200 cursor-target" href="#">LEER_CV</a>
+      <a class="nav-link font-label-mono text-label-mono uppercase text-on-surface-variant hover:text-primary transition-colors duration-200 cursor-target" href="#">INSTAGRAM</a>
+    </nav>
+    <div class="font-label-mono text-label-mono uppercase text-on-surface-variant opacity-40">
+      ©2026_[TU_NOMBRE]
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* CURSOR */
+  const dot  = document.getElementById('cursor-dot');
+  const ring = document.getElementById('cursor-ring');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove', e => {
+    mx=e.clientX; my=e.clientY;
+    dot.style.left=mx+'px'; dot.style.top=my+'px';
+  });
+  (function animRing(){
+    rx+=(mx-rx)*0.1; ry+=(my-ry)*0.1;
+    ring.style.left=rx+'px'; ring.style.top=ry+'px';
+    requestAnimationFrame(animRing);
+  })();
+  document.querySelectorAll('.cursor-target,a,button').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{dot.classList.add('active');ring.classList.add('active');});
+    el.addEventListener('mouseleave',()=>{dot.classList.remove('active');ring.classList.remove('active');});
+  });
+
+  /* SCROLL REVEAL */
+  const obs = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('in'); });
+  },{threshold:0.1});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+  /* FILTER TABS */
+  document.querySelectorAll('.filter-tab').forEach(tab=>{
+    tab.addEventListener('click',()=>{
+      document.querySelectorAll('.filter-tab').forEach(t=>{
+        t.classList.remove('active','border-primary','bg-primary/10','text-primary');
+        t.classList.add('border-on-surface/20','text-on-surface-variant');
+      });
+      tab.classList.add('active','border-primary','bg-primary/10','text-primary');
+      tab.classList.remove('border-on-surface/20','text-on-surface-variant');
+
+      const filter = tab.dataset.filter;
+      document.querySelectorAll('.project-card').forEach(card=>{
+        if(filter==='all' || card.dataset.category===filter){
+          card.style.opacity='1'; card.style.transform='';
+        } else {
+          card.style.opacity='0.2'; card.style.transform='scale(0.97)';
+        }
+        card.style.transition='opacity 0.4s ease, transform 0.4s ease';
+      });
+    });
+  });
+</script>
+</body>
+</html>

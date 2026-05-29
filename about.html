@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sobre Mí & Contacto — [TU_NOMBRE]</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode:"class",
+    theme:{
+      extend:{
+        colors:{
+          "on-primary-container":"#ffffff","on-primary":"#520072","surface-container-high":"#2a2a2a",
+          "background":"#131313","on-error":"#690005","on-tertiary":"#2f3131",
+          "on-error-container":"#ffdad6","error-container":"#93000a","on-surface":"#e5e2e1",
+          "inverse-primary":"#9800d0","error":"#ffb4ab","inverse-surface":"#e5e2e1",
+          "secondary-container":"#474646","on-background":"#e5e2e1","on-primary-fixed":"#320047",
+          "primary":"#ebb2ff","tertiary":"#c6c6c7","surface-bright":"#393939",
+          "secondary-fixed":"#e5e2e1","on-tertiary-container":"#ffffff","on-surface-variant":"#d4c0d7",
+          "surface":"#131313","surface-container-lowest":"#0e0e0e","surface-container-highest":"#353535",
+          "tertiary-container":"#757777","surface-tint":"#ebb2ff","surface-dim":"#131313",
+          "surface-container":"#20201f","on-tertiary-fixed-variant":"#454747","on-tertiary-fixed":"#1a1c1c",
+          "outline":"#9d8ba0","surface-container-low":"#1c1b1b","outline-variant":"#504254",
+          "on-primary-fixed-variant":"#74009f","on-secondary-fixed":"#1c1b1b",
+          "on-secondary-fixed-variant":"#474646","primary-fixed":"#f8d8ff",
+          "secondary-fixed-dim":"#c9c6c5","surface-variant":"#353535",
+          "on-secondary-container":"#b7b4b4","tertiary-fixed-dim":"#c6c6c7",
+          "inverse-on-surface":"#313030","tertiary-fixed":"#e2e2e2","secondary":"#c9c6c5",
+          "primary-container":"#bc13fe","on-secondary":"#313030","primary-fixed-dim":"#ebb2ff"
+        },
+        borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},
+        spacing:{
+          "margin-mobile":"24px","section-gap":"160px","unit":"8px",
+          "margin-desktop":"80px","gutter":"32px","container-max":"1440px"
+        },
+        fontFamily:{
+          "headline-lg-mobile":["Playfair Display"],"display-xl":["Playfair Display"],
+          "label-mono":["JetBrains Mono"],"headline-lg":["Playfair Display"],
+          "display-xl-mobile":["Playfair Display"],"body-lg":["JetBrains Mono"],"body-md":["JetBrains Mono"]
+        },
+        fontSize:{
+          "headline-lg-mobile":["40px",{"lineHeight":"44px","letterSpacing":"-0.01em","fontWeight":"700"}],
+          "display-xl":["120px",{"lineHeight":"110px","letterSpacing":"-0.04em","fontWeight":"900"}],
+          "label-mono":["12px",{"lineHeight":"16px","letterSpacing":"0.1em","fontWeight":"500"}],
+          "headline-lg":["64px",{"lineHeight":"72px","letterSpacing":"-0.02em","fontWeight":"700"}],
+          "display-xl-mobile":["64px",{"lineHeight":"60px","letterSpacing":"-0.02em","fontWeight":"900"}],
+          "body-lg":["18px",{"lineHeight":"28px","letterSpacing":"0em","fontWeight":"400"}],
+          "body-md":["16px",{"lineHeight":"24px","letterSpacing":"0em","fontWeight":"400"}]
+        }
+      }
+    }
+  }
+</script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body { background-color:#050505; color:#e5e2e1; cursor:none; overflow-x:hidden; }
+  ::selection { background:#ebb2ff; color:#131313; }
+
+  /* NOISE */
+  .noise-overlay {
+    position:fixed; inset:0; pointer-events:none; z-index:9990; opacity:0.04;
+    background-image:url('data:image/svg+xml;utf8,<svg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="4" stitchTiles="stitch"/></filter><rect width="100%25" height="100%25" filter="url(%23n)"/></svg>');
+    animation: noiseShift 0.5s steps(2) infinite;
+  }
+  @keyframes noiseShift {
+    0%{transform:translate(0,0);} 25%{transform:translate(-2px,1px);}
+    50%{transform:translate(1px,-2px);} 75%{transform:translate(2px,1px);}
+    100%{transform:translate(-1px,2px);}
+  }
+
+  /* SCAN LINE */
+  .scan-line {
+    position:fixed; left:0; top:0; width:100%; height:2px;
+    background:linear-gradient(to bottom, transparent, rgba(235,178,255,0.1), transparent);
+    pointer-events:none; z-index:9991; animation: scanAnim 8s linear infinite;
+  }
+  @keyframes scanAnim { 0%{top:-2px;} 100%{top:100vh;} }
+
+  /* CURSOR */
+  #cursor-dot {
+    position:fixed; top:0; left:0; width:8px; height:8px;
+    background:#ebb2ff; border-radius:50%; pointer-events:none; z-index:9999;
+    transform:translate(-50%,-50%);
+    transition:width 0.15s,height 0.15s,background 0.15s;
+  }
+  #cursor-ring {
+    position:fixed; top:0; left:0; width:40px; height:40px;
+    border:1px solid rgba(235,178,255,0.4); border-radius:50%;
+    pointer-events:none; z-index:9998; transform:translate(-50%,-50%);
+    transition:width 0.4s cubic-bezier(0.16,1,0.3,1), height 0.4s cubic-bezier(0.16,1,0.3,1), border-color 0.3s;
+  }
+  #cursor-dot.active  { width:5px; height:5px; }
+  #cursor-ring.active { width:56px; height:56px; border-color:#ebb2ff; }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar{width:6px;}
+  ::-webkit-scrollbar-track{background:#050505;border-left:1px solid rgba(255,255,255,0.05);}
+  ::-webkit-scrollbar-thumb{background:rgba(235,178,255,0.3);}
+  ::-webkit-scrollbar-thumb:hover{background:#ebb2ff;}
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity:0; transform:translateY(36px);
+    transition:opacity 0.9s cubic-bezier(0.16,1,0.3,1), transform 0.9s cubic-bezier(0.16,1,0.3,1);
+  }
+  .reveal.in { opacity:1; transform:translateY(0); }
+  .reveal-left {
+    opacity:0; transform:translateX(-36px);
+    transition:opacity 0.9s cubic-bezier(0.16,1,0.3,1), transform 0.9s cubic-bezier(0.16,1,0.3,1);
+  }
+  .reveal-left.in { opacity:1; transform:translateX(0); }
+  .d1{transition-delay:0.05s;} .d2{transition-delay:0.15s;}
+  .d3{transition-delay:0.25s;} .d4{transition-delay:0.35s;}
+
+  /* TITLE ANIMATION */
+  .title-wrap { overflow:hidden; }
+  .title-inner {
+    display:block; transform:translateY(110%);
+    animation: slideUp 1.2s cubic-bezier(0.16,1,0.3,1) 0.2s forwards;
+  }
+  @keyframes slideUp { to { transform:translateY(0); } }
+
+  /* PORTRAIT */
+  .portrait-container {
+    position:relative; overflow:hidden;
+    border:1px solid rgba(255,255,255,0.08);
+  }
+  .portrait-container img {
+    width:100%; height:100%; object-fit:cover;
+    filter:grayscale(100%) contrast(1.2);
+    transform:scale(1.04);
+    transition:filter 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1);
+  }
+  .portrait-container:hover img {
+    filter:grayscale(0%) contrast(1);
+    transform:scale(1.0);
+  }
+  /* Glitch reveal animation on load */
+  .portrait-container::before {
+    content:''; position:absolute; inset:0; z-index:2;
+    background:#050505;
+    animation: portraitReveal 1.4s cubic-bezier(0.16,1,0.3,1) 0.8s forwards;
+  }
+  @keyframes portraitReveal {
+    0%  { transform:scaleY(1); transform-origin:top; }
+    100%{ transform:scaleY(0); transform-origin:top; }
+  }
+  /* Purple shimmer overlay */
+  .portrait-container::after {
+    content:''; position:absolute; inset:0; z-index:1;
+    background:linear-gradient(135deg, rgba(188,19,254,0.15) 0%, transparent 60%);
+    pointer-events:none;
+  }
+
+  /* CONNECT LINKS */
+  .connect-link {
+    border:1px solid rgba(229,226,225,0.08);
+    position:relative; overflow:hidden;
+    transition: border-color 0.3s, box-shadow 0.3s, transform 0.4s cubic-bezier(0.16,1,0.3,1);
+  }
+  .connect-link::before {
+    content:''; position:absolute; left:0; top:0; bottom:0; width:4px;
+    background:#ebb2ff; transform:scaleY(0); transform-origin:bottom;
+    transition: transform 0.4s cubic-bezier(0.16,1,0.3,1);
+  }
+  .connect-link:hover::before { transform:scaleY(1); }
+  .connect-link-bg {
+    position:absolute; inset:0; background:#ebb2ff;
+    transform:translateX(-100%);
+    transition: transform 0.5s cubic-bezier(0.16,1,0.3,1); z-index:0;
+  }
+  .connect-link:hover .connect-link-bg { transform:translateX(0); }
+  .connect-link:hover { border-color:#ebb2ff; box-shadow:4px 4px 0 #ebb2ff; transform:translate(-2px,-2px); }
+  .connect-link-text { position:relative; z-index:1; transition:color 0.3s; }
+  .connect-link:hover .connect-link-text { color:#131313; }
+  .connect-link-icon { position:relative; z-index:1; transition:transform 0.4s cubic-bezier(0.16,1,0.3,1), color 0.3s; }
+  .connect-link:hover .connect-link-icon { transform:translate(4px,-4px); color:#131313; }
+
+  /* SKILL TAGS */
+  .skill-tag {
+    border:1px solid rgba(229,226,225,0.12);
+    transition: border-color 0.2s, color 0.2s, background 0.2s;
+  }
+  .skill-tag:hover { border-color:#ebb2ff; color:#ebb2ff; background:rgba(235,178,255,0.05); }
+
+  /* STATUS DOT */
+  .status-dot {
+    width:8px; height:8px; background:#ebb2ff; border-radius:50%;
+    animation:pulseDot 2s ease-in-out infinite; flex-shrink:0;
+  }
+  @keyframes pulseDot {
+    0%,100%{box-shadow:0 0 0 0 rgba(235,178,255,0.6);}
+    50%{box-shadow:0 0 0 8px rgba(235,178,255,0);}
+  }
+
+  /* NAV LINK */
+  .nav-link { position:relative; }
+  .nav-link::after {
+    content:''; position:absolute; bottom:-2px; left:0; width:0; height:1px;
+    background:#ebb2ff; transition:width 0.3s ease;
+  }
+  .nav-link:hover::after { width:100%; }
+
+  /* CURSOR BLINK for typewriter */
+  .type-cursor {
+    display:inline-block; width:2px; height:1em; background:#ebb2ff;
+    margin-left:2px; vertical-align:text-bottom;
+    animation:cursorBlink 1s steps(1) infinite;
+  }
+  @keyframes cursorBlink { 50%{opacity:0;} }
+
+  /* PROGRESS BARS for skills */
+  .skill-bar-track {
+    height:1px; background:rgba(255,255,255,0.08); overflow:hidden; margin-top:6px;
+  }
+  .skill-bar-fill {
+    height:100%; background:#ebb2ff; width:0;
+    transition:width 1.5s cubic-bezier(0.16,1,0.3,1);
+  }
+  .skill-bar-fill.animate { width:var(--target); }
+
+  /* MARQUEE */
+  .marquee-track {
+    display:flex; width:max-content;
+    animation:marqueeRun 18s linear infinite;
+  }
+  @keyframes marqueeRun { from{transform:translateX(0);} to{transform:translateX(-50%);} }
+
+  .material-symbols-outlined {
+    font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;
+  }
+</style>
+</head>
+<body class="antialiased min-h-screen flex flex-col relative">
+
+<!-- OVERLAYS -->
+<div class="noise-overlay"></div>
+<div class="scan-line"></div>
+
+<!-- CURSOR -->
+<div id="cursor-dot"></div>
+<div id="cursor-ring"></div>
+
+<!-- SIDE NAV (Desktop) -->
+<nav class="hidden md:flex bg-surface-container fixed left-0 top-0 h-full w-20 z-40 flex-col items-center py-8 border-r border-on-surface/10">
+  <div class="font-label-mono text-label-mono text-on-surface mb-12 opacity-20" style="writing-mode:vertical-rl;transform:rotate(180deg);">ELITE</div>
+  <div class="flex flex-col gap-8 flex-grow justify-center">
+    <a class="group relative flex items-center justify-center w-full h-12 text-on-surface-variant opacity-50 hover:opacity-100 hover:bg-surface-container-high cursor-target transition-all duration-200" href="work.html" title="GALERÍA">
+      <span class="material-symbols-outlined">grid_view</span>
+      <span class="absolute left-full ml-4 font-label-mono text-label-mono bg-surface-container border border-on-surface/10 px-2 py-1 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none text-primary">GALERÍA</span>
+    </a>
+    <a class="group relative flex items-center justify-center w-full h-12 text-primary border-l-4 border-primary bg-primary/5 cursor-target" href="about.html" title="SOBRE_MÍ">
+      <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">person</span>
+      <span class="absolute left-full ml-4 font-label-mono text-label-mono bg-surface-container border border-on-surface/10 px-2 py-1 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none text-primary">SOBRE_MÍ</span>
+    </a>
+    <a class="group relative flex items-center justify-center w-full h-12 text-on-surface-variant opacity-50 hover:opacity-100 hover:bg-surface-container-high cursor-target transition-all duration-200" href="#" title="LABS">
+      <span class="material-symbols-outlined">science</span>
+      <span class="absolute left-full ml-4 font-label-mono text-label-mono bg-surface-container border border-on-surface/10 px-2 py-1 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none text-primary">LABS</span>
+    </a>
+    <a class="group relative flex items-center justify-center w-full h-12 text-on-surface-variant opacity-50 hover:opacity-100 hover:bg-surface-container-high cursor-target transition-all duration-200" href="about.html" title="CONTACTO">
+      <span class="material-symbols-outlined">alternate_email</span>
+      <span class="absolute left-full ml-4 font-label-mono text-label-mono bg-surface-container border border-on-surface/10 px-2 py-1 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none text-primary">CONTACTO</span>
+    </a>
+  </div>
+  <div class="mt-auto flex flex-col items-center gap-4">
+    <div class="w-8 h-8 border border-on-surface/20 rounded-full overflow-hidden">
+      <img alt="Portrait" class="w-full h-full object-cover grayscale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZ3p4ZVK-gHgYRgouNEwxbqcZxnHHNollyqse5uOyn2yqWCz70GEww5yoA-u0x7Sl-V2VMtfRpm-E5OtCOdXRexbUPMKtHA7B-0CsJWJV6WlvxBxw6sBPbiBcNbKV_3HwJe_bwuJBi74B_mD9y40GSIACU3uf_AUzxUSaEwvJ6owis_CD_q2WoqQFS3CoBTGbta9wSOwbBOPNgQ0nLJT0tW6z1dO46GHMyfuiwcR6OWbVQtzSV4AtPjV6bpGCq-AjKaFiyfCAcpMtG"/>
+    </div>
+  </div>
+</nav>
+
+<!-- BOTTOM NAV (Mobile) -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 flex justify-around items-center py-3 border-t border-on-surface/10" style="background:rgba(32,32,31,0.95);backdrop-filter:blur(20px);">
+  <a class="flex flex-col items-center gap-1 text-on-surface-variant opacity-50 cursor-target" href="work.html">
+    <span class="material-symbols-outlined" style="font-size:22px;">grid_view</span>
+    <span class="font-label-mono text-label-mono" style="font-size:9px;letter-spacing:0.08em;">TRABAJOS</span>
+  </a>
+  <a class="flex flex-col items-center gap-1 text-primary cursor-target" href="about.html">
+    <span class="material-symbols-outlined" style="font-size:22px;font-variation-settings:'FILL' 1;">person</span>
+    <span class="font-label-mono text-label-mono" style="font-size:9px;letter-spacing:0.08em;">SOBRE_MÍ</span>
+  </a>
+  <a class="flex flex-col items-center gap-1 text-on-surface-variant opacity-50 cursor-target" href="#">
+    <span class="material-symbols-outlined" style="font-size:22px;">science</span>
+    <span class="font-label-mono text-label-mono" style="font-size:9px;letter-spacing:0.08em;">LABS</span>
+  </a>
+  <a class="flex flex-col items-center gap-1 text-on-surface-variant opacity-50 cursor-target" href="about.html">
+    <span class="material-symbols-outlined" style="font-size:22px;">alternate_email</span>
+    <span class="font-label-mono text-label-mono" style="font-size:9px;letter-spacing:0.08em;">CONTACTO</span>
+  </a>
+</nav>
+
+<!-- MAIN -->
+<main class="flex-1 w-full max-w-container-max mx-auto md:ml-20 pt-8 md:pt-margin-desktop mb-8 md:mb-section-gap px-margin-mobile md:px-margin-desktop pb-24 md:pb-0">
+
+  <!-- TOP STATUS BAR -->
+  <div class="flex items-center gap-3 mb-12 reveal d1">
+    <span class="status-dot"></span>
+    <span class="font-label-mono text-label-mono text-primary uppercase tracking-[0.2em]">MÓDULO_IDENTIDAD — V.01</span>
+    <span class="w-8 h-px bg-primary/40 inline-block"></span>
+    <span class="font-label-mono text-label-mono text-on-surface-variant opacity-50">SYS.ACTIVE</span>
+  </div>
+
+  <!-- MAIN GRID -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+
+    <!-- LEFT: Portrait -->
+    <div class="lg:col-span-5 h-[320px] sm:h-[400px] lg:h-auto portrait-container reveal-left cursor-target">
+      <img alt="Abstract digital portrait"
+           src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtJYFHQoqVz8vxg4aE-XdVBS2M1RNyIuiunSXrcVR7TN7P_ifx6MS9WwRU2914st6yliEbc8Q6MQkR4ParnbxhVmFmTInxJKcvhl8WRokl0ix-EZ67sbn5DsdrYz0bayS7DNRzIY94ssMvhVseZTv9uDIfI0G0iLcdSi_dSzSYj4vkSZE5QgVbuNgaNAtGSDy7fDkVRcFq4mMZnUmlGvKZ4y8ZRqHpwPfSmEAFx4R_KNcfxStTR9htv7YVt8jBqtRNh5-jPNywucgK"/>
+
+      <!-- ID tag -->
+      <div class="absolute bottom-4 left-4 z-3 border border-on-surface/20 bg-background/80 backdrop-blur-sm px-3 py-1">
+        <span class="font-label-mono text-label-mono text-on-surface uppercase" style="font-size:10px;">ID: FOTO_PERFIL</span>
+      </div>
+
+      <!-- Scanline on portrait -->
+      <div style="position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:3;
+                  background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,0.08) 3px,rgba(0,0,0,0.08) 4px);"></div>
+    </div>
+
+    <!-- RIGHT: About & Connect -->
+    <div class="lg:col-span-7 flex flex-col justify-center py-8 lg:pl-12 border-t border-b lg:border-t-0 lg:border-l border-on-surface/10">
+
+      <!-- About Section -->
+      <div class="mb-16">
+        <div class="title-wrap mb-6">
+          <h1 class="title-inner font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface uppercase tracking-tighter">
+            SOBRE MÍ
+          </h1>
+        </div>
+
+        <div class="font-body-md text-body-md text-on-surface-variant max-w-2xl space-y-6">
+          <p class="reveal d1" id="bio-p1"></p>
+          <p class="reveal d2" id="bio-p2"></p>
+        </div>
+
+        <!-- Skills -->
+        <div class="mt-10 reveal d3">
+          <div class="font-label-mono text-label-mono text-primary mb-4 uppercase tracking-widest" style="font-size:10px;">COMPETENCIAS_CLAVE</div>
+          <div class="flex flex-wrap gap-2 mb-8">
+            <span class="skill-tag font-label-mono text-label-mono text-on-surface-variant px-3 py-1 cursor-target">WEBGL</span>
+            <span class="skill-tag font-label-mono text-label-mono text-on-surface-variant px-3 py-1 cursor-target">THREE.JS</span>
+            <span class="skill-tag font-label-mono text-label-mono text-on-surface-variant px-3 py-1 cursor-target">REACT</span>
+            <span class="skill-tag font-label-mono text-label-mono text-on-surface-variant px-3 py-1 cursor-target">FIGMA</span>
+            <span class="skill-tag font-label-mono text-label-mono text-on-surface-variant px-3 py-1 cursor-target">GSAP</span>
+            <span class="skill-tag font-label-mono text-label-mono text-on-surface-variant px-3 py-1 cursor-target">BRUTALISM</span>
+          </div>
+
+          <!-- Skill bars -->
+          <div class="space-y-4" id="skill-bars">
+            <div>
+              <div class="flex justify-between font-label-mono text-label-mono text-on-surface-variant mb-1" style="font-size:10px;">
+                <span>VISUAL_DESIGN</span><span>96%</span>
+              </div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" style="--target:96%;"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between font-label-mono text-label-mono text-on-surface-variant mb-1" style="font-size:10px;">
+                <span>FRONTEND_ENG</span><span>88%</span>
+              </div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" style="--target:88%;"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between font-label-mono text-label-mono text-on-surface-variant mb-1" style="font-size:10px;">
+                <span>CREATIVE_DIR</span><span>94%</span>
+              </div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" style="--target:94%;"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Connect Section -->
+      <div class="reveal d4">
+        <h2 class="font-label-mono text-label-mono text-primary mb-6 pb-2 border-b border-on-surface/10 uppercase tracking-widest flex items-center gap-3">
+          <span class="status-dot" style="width:6px;height:6px;"></span>
+          TERMINAL_CONTACTO
+        </h2>
+
+        <div class="flex flex-col gap-3" id="connect-links">
+          <!-- LINKEDIN -->
+          <a class="connect-link group flex items-center justify-between p-5 md:p-6 cursor-target" href="#">
+            <div class="connect-link-bg"></div>
+            <div class="flex items-center gap-4">
+              <span class="material-symbols-outlined connect-link-text text-on-surface-variant" style="font-size:20px;">person</span>
+              <span class="connect-link-text font-headline-lg-mobile text-[28px] md:text-[40px] uppercase tracking-tighter text-on-surface">LINKEDIN</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="connect-link-text font-label-mono text-label-mono text-on-surface-variant" style="font-size:10px;">RED_PROFESIONAL</span>
+              <span class="material-symbols-outlined connect-link-icon text-on-surface" style="font-size:24px;">arrow_forward</span>
+            </div>
+          </a>
+
+          <!-- GITHUB -->
+          <a class="connect-link group flex items-center justify-between p-5 md:p-6 cursor-target" href="#">
+            <div class="connect-link-bg"></div>
+            <div class="flex items-center gap-4">
+              <span class="material-symbols-outlined connect-link-text text-on-surface-variant" style="font-size:20px;">code</span>
+              <span class="connect-link-text font-headline-lg-mobile text-[28px] md:text-[40px] uppercase tracking-tighter text-on-surface">GITHUB</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="connect-link-text font-label-mono text-label-mono text-on-surface-variant" style="font-size:10px;">REPOSITORIO</span>
+              <span class="material-symbols-outlined connect-link-icon text-on-surface" style="font-size:24px;">arrow_forward</span>
+            </div>
+          </a>
+
+          <!-- EMAIL -->
+          <a class="connect-link group flex items-center justify-between p-5 md:p-6 cursor-target" href="mailto:hello@elite.dev">
+            <div class="connect-link-bg"></div>
+            <div class="flex items-center gap-4">
+              <span class="material-symbols-outlined connect-link-text text-on-surface-variant" style="font-size:20px;">mail</span>
+              <span class="connect-link-text font-headline-lg-mobile text-[28px] md:text-[40px] uppercase tracking-tighter text-on-surface">EMAIL</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="connect-link-text font-label-mono text-label-mono text-on-surface-variant" style="font-size:10px;">CORREO_DIRECTO</span>
+              <span class="material-symbols-outlined connect-link-icon text-on-surface" style="font-size:24px;">mail</span>
+            </div>
+          </a>
+        </div>
+
+        <!-- Availability badge -->
+        <div class="mt-6 flex items-center gap-3 border border-primary/20 bg-primary/5 px-4 py-3">
+          <span class="status-dot" style="width:6px;height:6px;"></span>
+          <span class="font-label-mono text-label-mono text-primary" style="font-size:11px;">DISPONIBLE PARA PROYECTOS — [TU_DISPONIBILIDAD]</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</main>
+
+<!-- MARQUEE STRIP -->
+<div class="md:ml-20 border-t border-on-surface/10 py-3 overflow-hidden bg-surface-container-lowest">
+  <div class="marquee-track font-label-mono text-label-mono text-on-surface-variant uppercase">
+    <span class="px-6">DISPONIBLE_PARA_TRABAJAR</span><span class="text-primary px-2">✦</span>
+    <span class="px-6">ABIERTO_A_COLABORAR</span><span class="text-primary px-2">✦</span>
+    <span class="px-6">DISEÑO_DIGITAL</span><span class="text-primary px-2">✦</span>
+    <span class="px-6">[TU_NOMBRE]</span><span class="text-primary px-2">✦</span>
+    <span class="px-6">TRABAJO_REMOTO</span><span class="text-primary px-2">✦</span>
+    <span class="px-6">DISPONIBLE_PARA_TRABAJAR</span><span class="text-primary px-2">✦</span>
+    <span class="px-6">ABIERTO_A_COLABORAR</span><span class="text-primary px-2">✦</span>
+    <span class="px-6">DISEÑO_DIGITAL</span><span class="text-primary px-2">✦</span>
+    <span class="px-6">[TU_NOMBRE]</span><span class="text-primary px-2">✦</span>
+    <span class="px-6">TRABAJO_REMOTO</span><span class="text-primary px-2">✦</span>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="md:ml-20 w-full pt-16 md:pt-section-gap pb-32 md:pb-section-gap px-margin-mobile md:px-margin-desktop flex flex-col md:flex-row justify-between items-end bg-background border-t border-on-surface/20">
+  <div class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-8 md:mb-0 uppercase tracking-tighter reveal">
+    [TU_<br/>NOMBRE]
+  </div>
+  <div class="flex flex-col items-end gap-8 reveal d2">
+    <ul class="flex flex-wrap gap-6 justify-end">
+      <li><a class="nav-link font-label-mono text-label-mono uppercase text-on-surface-variant hover:text-primary transition-colors duration-200 cursor-target" href="#">LINKEDIN</a></li>
+      <li><a class="nav-link font-label-mono text-label-mono uppercase text-on-surface-variant hover:text-primary transition-colors duration-200 cursor-target" href="#">GITHUB</a></li>
+      <li><a class="nav-link font-label-mono text-label-mono uppercase text-on-surface-variant hover:text-primary transition-colors duration-200 cursor-target" href="#">LEER_CV</a></li>
+      <li><a class="nav-link font-label-mono text-label-mono uppercase text-on-surface-variant hover:text-primary transition-colors duration-200 cursor-target" href="#">INSTAGRAM</a></li>
+    </ul>
+    <div class="font-label-mono text-label-mono text-on-surface-variant opacity-40 uppercase">
+      ©2026_[TU_NOMBRE]
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* CURSOR */
+  const dot  = document.getElementById('cursor-dot');
+  const ring = document.getElementById('cursor-ring');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove', e => {
+    mx=e.clientX; my=e.clientY;
+    dot.style.left=mx+'px'; dot.style.top=my+'px';
+  });
+  (function animRing(){
+    rx+=(mx-rx)*0.1; ry+=(my-ry)*0.1;
+    ring.style.left=rx+'px'; ring.style.top=ry+'px';
+    requestAnimationFrame(animRing);
+  })();
+  document.querySelectorAll('.cursor-target,a,button').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{dot.classList.add('active');ring.classList.add('active');});
+    el.addEventListener('mouseleave',()=>{dot.classList.remove('active');ring.classList.remove('active');});
+  });
+
+  /* SCROLL REVEAL */
+  const obs = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); } });
+  },{threshold:0.1});
+  document.querySelectorAll('.reveal,.reveal-left').forEach(el=>obs.observe(el));
+
+  /* SKILL BARS */
+  const skillObs = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.querySelectorAll('.skill-bar-fill').forEach((bar,i)=>{
+          setTimeout(()=>bar.classList.add('animate'), i*150+200);
+        });
+        skillObs.unobserve(e.target);
+      }
+    });
+  },{threshold:0.3});
+  const skillBars = document.getElementById('skill-bars');
+  if(skillBars) skillObs.observe(skillBars);
+
+  /* TYPEWRITER BIO */
+  const bio1 = '[Escribe aquí tu presentación. ¿Quién eres? ¿Cuál es tu filosofía de trabajo? ¿Qué te diferencia?]';
+  const bio2 = '[Cuéntanos tu trayectoria. ¿Años de experiencia? ¿Especialidad? ¿Tipos de proyectos en los que trabajas?]';
+
+  function typeText(el, text, delay=0) {
+    el.innerHTML = '';
+    const cursor = document.createElement('span');
+    cursor.className = 'type-cursor';
+    el.appendChild(cursor);
+    let i=0;
+    setTimeout(()=>{
+      const timer = setInterval(()=>{
+        if(i < text.length){
+          el.insertBefore(document.createTextNode(text[i++]), cursor);
+        } else {
+          clearInterval(timer);
+          cursor.remove();
+        }
+      }, 22);
+    }, delay);
+  }
+
+  const bioObs = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        typeText(document.getElementById('bio-p1'), bio1, 200);
+        typeText(document.getElementById('bio-p2'), bio2, 200 + bio1.length*22 + 400);
+        bioObs.disconnect();
+      }
+    });
+  },{threshold:0.3});
+  bioObs.observe(document.getElementById('bio-p1'));
+
+  /* CONNECT LINKS stagger */
+  const linkObs = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.querySelectorAll('.connect-link').forEach((link,i)=>{
+          link.style.opacity='0';
+          link.style.transform='translateX(-24px)';
+          setTimeout(()=>{
+            link.style.transition='opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1), border-color 0.3s, box-shadow 0.3s';
+            link.style.opacity='1';
+            link.style.transform='translateX(0)';
+          }, i*120);
+        });
+        linkObs.unobserve(e.target);
+      }
+    });
+  },{threshold:0.2});
+  const connectLinks = document.getElementById('connect-links');
+  if(connectLinks) linkObs.observe(connectLinks);
+</script>
+</body>
+</html>
